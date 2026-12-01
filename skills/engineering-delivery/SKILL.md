@@ -191,6 +191,14 @@ Prefer local, reversible changes.
 
 Before editing shared contracts, public APIs, migrations, deployment configuration, CI pipelines, dependency versions, or generated files, verify that the change is required for the requested task. When a shared client changes how it reports errors, inspect affected callers, exception handlers, foreground/background paths, and existing fallbacks before claiming compatibility; do not invent a new recovery policy.
 
+If the requested change would reverse a verified, still-applicable decision
+and the request does not clearly settle that conflict, name the decision and
+ask one focused question: keep the exception or explicitly reverse it? Keep
+the disputed change out of any published branch, draft MR/PR, or rollout until
+resolved; continue independently authorized work. When the request clearly
+reverses the decision, apply the normal safety and authorization checks without
+asking for the same confirmation again.
+
 For destructive, broad, or hard-to-revert changes, explain the risk and choose a smaller step when possible.
 
 Preserve user work. Do not overwrite unrelated changes.
