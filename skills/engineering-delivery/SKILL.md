@@ -103,6 +103,15 @@ Use the smallest safe execution loop:
 
 Do not broaden the task unless current evidence shows the selected scope is insufficient.
 
+When the user asks to try an agreed change rather than design or ship it, run one
+bounded experiment. State the hypothesis and the observable result that would
+answer it, then use the smallest reversible run within the authorized scope.
+Prefer a local run when it can answer the question. Use branch names to locate
+code, not to infer the experiment's scope. Write a spec first only if required by
+repository rules or needed to settle a decision that blocks the run. Stop once
+the result is observed or a material blocker is known; report what the run did
+not prove. Treat productization, publication, and rollout as separate work.
+
 For a disputed regression, separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
 
 Do not fix unrelated issues discovered during the task. Mention them as follow-ups only when they materially affect the requested change.
