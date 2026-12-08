@@ -136,7 +136,7 @@ in the skills themselves.
 ## Mixed Intents
 
 - `Review this PR and fix confirmed blockers`: finish read-only evidence/findings against the pinned change snapshot (or exact selected text), then apply `engineering-delivery` rules to authorized confirmed fixes in a bounded implementation phase. No runtime switch/handoff API is needed. If required guidance is missing, disclose it and preserve authorization, selected scope, user work and validation safeguards.
-- `Implement this feature`: delivery implements and validates, then coordinates independent completion review and authorized confirmed fixes. A qualifying existing full review counts as the first pass; fixes do not restart the cycle.
+- `Implement this feature`: delivery implements, validates and self-checks, then coordinates independent completion review and authorized confirmed fixes when the risk-based policy requires it. A qualifying existing full review counts as the first pass; fixes do not restart the cycle.
 - `Quick-review PR #42`: use `engineering-code-review`, but quick/partial coverage cannot produce an unconditional `Pass`.
 - `Is this deployment design acceptable?`: use `engineering-architecture`; an attached change does not replace the architecture decision.
 - `Prepare this PR`: `engineering-delivery` unless the user specifically requests review-comment preparation.
