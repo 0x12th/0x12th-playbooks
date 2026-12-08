@@ -101,10 +101,15 @@ Diagnostic questions and assessment-only requests stay read-only. Explicit inten
 
 Do not use for concrete code/change-set review, product decisions, or architecture/readiness decisions.
 
-Completing a feature or behavior change invokes `engineering-code-review` as a
-read-only phase before delivery reports completion. Delivery coordinates the
-snapshot, findings and bounded correction cycle; review retains assessment
-ownership. A named structural decision can use Architecture Design Challenge.
+After implementation, delivery performs a bounded self-check and sufficient
+validation. It invokes independent `engineering-code-review` as a read-only
+phase for high-risk changes, explicit project/user review requirements, or a
+concrete unresolved correctness or integration concern needing independent
+judgment. Low- and medium-risk changes otherwise finish without delegation;
+a behavior change alone is not a review trigger. When review is required,
+delivery coordinates the snapshot, findings and bounded correction cycle;
+review retains assessment ownership. A named structural decision can use
+Architecture Design Challenge.
 This adds neither a Review work mode to Delivery nor a second automatic owner.
 See [Review Workflow](review-workflow.md); installed runtime instructions live
 in the skills themselves.
