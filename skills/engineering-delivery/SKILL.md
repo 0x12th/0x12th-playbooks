@@ -57,7 +57,7 @@ For a mixed request to review and fix, complete the read-only evidence/findings 
 After implementation, perform a bounded self-check of the final change. Require
 independent `engineering-code-review` for high-risk changes, explicit project/user
 requirements, or a concrete unresolved correctness or integration concern that
-needs independent judgment. Routine and medium-risk changes otherwise finish
+needs independent judgment. Low- and medium-risk changes otherwise finish
 with self-check and sufficient validation. A behavior change alone is not a
 review trigger. When independent review is required, use a fresh reviewer
 context without the authoring conversation; a role switch in the same session
@@ -78,9 +78,9 @@ or restore invalid coverage with a full review within that remaining round.
 Remaining blockers or missing essential evidence stay explicit; reaching the
 limit never grants a pass.
 
-If fresh-context review is unavailable, perform a separate self-review and
+If required fresh-context review is unavailable, perform a separate self-review and
 report independent review as unavailable. Do not invent a delegation mechanism
-or claim independent approval. An explicit project requirement for independent
+or claim independent approval. An explicit project or user requirement for independent
 approval remains unmet. Diagnosis, validation-only and artifact-writing requests
 do not acquire an implementation review cycle. Explicit user scope wins.
 
@@ -97,7 +97,7 @@ Choose the smallest useful mode:
 
 Choose the lowest sufficient risk tier (see `references/code-change-rules.md`
 for detailed examples). Local error classification or wording with unchanged
-consumer contracts is normally routine; shared semantics or integration changes
+consumer contracts and no material downstream risk is normally low risk; shared semantics or integration changes
 are medium risk; security, persistence, public contracts and irreversible effects
 are high risk. Escalate only for a named material risk or mandatory project rule.
 
