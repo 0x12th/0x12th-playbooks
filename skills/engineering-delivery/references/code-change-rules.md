@@ -18,7 +18,7 @@ Use the repository's existing patterns before introducing new ones.
 Use the lowest-risk action that can satisfy the request.
 
 - **Low risk:** local implementation detail, small test, documentation clarification, or behavior-preserving cleanup. Keep the edit local and run targeted validation when available.
-- **Medium risk:** shared logic, error handling, parsing, validation, configuration, or user-visible behavior. Inspect direct dependencies, add or update focused tests where practical, and run the narrowest proof.
+- **Medium risk:** shared logic, error handling that changes consumer semantics, parsing, validation, or configuration with integration impact. Local wording or classification with unchanged consumer contracts may remain low risk. Inspect direct dependencies, add or update focused tests where practical, and run the narrowest proof.
 - **High risk:** public APIs, schemas, persistence, migrations, deployment configuration, authentication, authorization, security, data deletion, dependency changes, or broad rewrites. Confirm the task requires the change, preserve compatibility where possible, and use stronger validation. If the impact is unclear, stop.
 
 ## Change Safety
