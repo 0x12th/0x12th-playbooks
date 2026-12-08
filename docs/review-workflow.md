@@ -6,7 +6,8 @@ model provider or reviewer plugin is required.
 
 ## Adoption
 
-Delivery implements and validates the feature, then supplies its complete
+Delivery implements, validates and self-checks the feature. When the risk-based
+completion-review policy requires independent judgment, it supplies the complete
 captured result to a fresh reviewer using `engineering-code-review`. The reviewer
 gets original requirements, accepted constraints and source evidence. An extra
 simplicity/integration reviewer is useful for a named structural tradeoff, such

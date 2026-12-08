@@ -4,7 +4,12 @@ Tests should protect observable behavior, boundaries, contracts, and failure
 modes. They should remain useful through safe refactoring instead of encoding
 the current implementation.
 
-Before adding a test, answer:
+For nontrivial test design, consider these questions; for routine regression
+work, a focused behavioral assertion with an independent expected result is
+sufficient. Do not produce a separate questionnaire or search exhaustively for
+hypothetical duplicate coverage.
+
+Before adding a nontrivial test, answer:
 
 1. What externally meaningful behavior does it protect?
 2. What plausible regression would make it fail?
@@ -128,9 +133,11 @@ result, oracle strength, and failure domain before consolidating.
 - First check whether an existing behavioral test can be strengthened or
   extended to catch the reproduced regression instead of adding a near-duplicate.
 - A reproduced bug requires added or strengthened regression protection only
-  when existing protection does not catch that failure domain. Demonstrate
-  that the protection detects the regression against an independent expected
-  result; a fixture or validator alone is not evidence of protection.
+  when existing protection does not catch that failure domain. Prefer running the focused regression test before changing production code,
+  then rerun it after the fix. If already edited, compare safely outside the
+  user worktree or report the missing baseline. Do not require mutation testing
+  when the failing baseline or direct contract evidence is sufficient. A fixture
+  alone is not proof of protection.
 - Repeated CI failures should become a clearer test failure, deterministic
   fixture, focused validator, or validation script when practical.
 - If adding a test requires disproportionate scaffolding, explain the next best

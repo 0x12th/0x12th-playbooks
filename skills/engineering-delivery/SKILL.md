@@ -52,10 +52,14 @@ Use `engineering-code-review` for read-only review of selected code, files, diff
 
 For a mixed request to review and fix, complete the read-only evidence/findings phase against exact selected text or an immutable change snapshot first, then apply these delivery rules to authorized confirmed fixes in a bounded implementation phase. No runtime switch or handoff API is required. If required guidance is unavailable, disclose it and retain authorization, selected scope, user-work preservation and validation safeguards. Do not edit during review or treat optional suggestions as authorized fixes.
 
-### Feature Completion Review
+### Completion Review
 
-After implementing a feature or behavior change, validate it, then invoke
-`engineering-code-review` before reporting completion. Use a fresh reviewer
+After implementation, perform a bounded self-check of the final change. Require
+independent `engineering-code-review` for high-risk changes, explicit project/user
+requirements, or a concrete unresolved correctness or integration concern that
+needs independent judgment. Low- and medium-risk changes otherwise finish
+with self-check and sufficient validation. A behavior change alone is not a
+review trigger. When independent review is required, use a fresh reviewer
 context without the authoring conversation; a role switch in the same session
 is self-review. Pass the original requirements, accepted constraints and
 decisions, the complete immutable feature snapshot, and actual validation.
@@ -74,9 +78,9 @@ or restore invalid coverage with a full review within that remaining round.
 Remaining blockers or missing essential evidence stay explicit; reaching the
 limit never grants a pass.
 
-If fresh-context review is unavailable, perform a separate self-review and
+If required fresh-context review is unavailable, perform a separate self-review and
 report independent review as unavailable. Do not invent a delegation mechanism
-or claim independent approval. An explicit project requirement for independent
+or claim independent approval. An explicit project or user requirement for independent
 approval remains unmet. Diagnosis, validation-only and artifact-writing requests
 do not acquire an implementation review cycle. Explicit user scope wins.
 
@@ -89,6 +93,21 @@ Choose the smallest useful mode:
 - **Implementation**: make a bounded code or config change only when explicit user intent authorizes the required project changes.
 - **Validation**: run checks, explain pass/fail results, and classify failures.
 
+## Execution Economy
+
+Choose the lowest sufficient risk tier (see `references/code-change-rules.md`
+for detailed examples). Local error classification or wording with unchanged
+consumer contracts and no material downstream risk is normally low risk; shared semantics or integration changes
+are medium risk; security, persistence, public contracts and irreversible effects
+are high risk. Escalate only for a named material risk or mandatory project rule.
+
+- Before expanding scope, identify the unresolved question and the cheapest evidence that could change the decision.
+- Stop diagnosis when the requested explanation is supported or a bounded attempt leaves a specific uncertainty. Separate historical observations, current reproductions and causal hypotheses.
+- Stop implementation when acceptance criteria, affected contracts and risk-appropriate validation are satisfied. Report material gaps instead of chasing unrelated certainty.
+- Do not revisit resolved hypotheses or repeat valid checks without new evidence or a change that invalidates them. Prefer one focused probe to speculative reasoning or multiple equivalent probes.
+- Use targeted validation first; broader suites need a project requirement or a concrete coverage reason. Optional improvements do not delay completion.
+- Never temporarily replace user-worktree files to test a baseline. Prefer a regression test before editing production code; otherwise use a safe isolated comparison or report the gap.
+
 ## Execution Discipline
 
 Use the smallest safe execution loop:
@@ -98,7 +117,7 @@ Use the smallest safe execution loop:
 3. For runtime failures, follow the traceback before exploring the repository. Traceback beats repository exploration.
 4. In read-only modes, answer the question and stop when the evidence is sufficient.
 5. In implementation mode, make the smallest behavior-preserving or behavior-targeted change and validate it.
-6. For completed features and behavior changes, apply Feature Completion Review.
+6. Apply Completion Review according to risk.
 7. Report only findings, changed files when applicable, validation/review result, remaining risk, and next safe step.
 
 Do not broaden the task unless current evidence shows the selected scope is insufficient.
@@ -232,9 +251,9 @@ Load supporting references only when the current task needs more detail:
 - `references/language-rules.md` and `references/selected-context-rules.md`: use for non-trivial language, selected-context, or scope conflicts; core principles are summarized above.
 - `references/implementation-workflow.md`, `references/code-change-rules.md`, and `references/validation-rules.md`: load for medium- or high-risk implementation, shared contracts, public APIs, migrations, deployment configuration, CI pipelines, dependency versions, generated files, or when this core is insufficient to choose the safe change or validation path.
 - `references/code-change-rules.md`: also load before file deletion or when choosing between a local refactor and a bounded rebuild from requirements/facts; neither authorizes an undecided architecture or product change.
-- `references/testing-rules.md`: load for test or regression work.
-- `references/post-implementation-review.md`: load when completing a feature or behavior change, receiving completion-review findings, or learning from a confirmed missed finding.
-- `references/python-testing-rules.md`: load with `references/testing-rules.md` for Python test or regression work.
+- `references/testing-rules.md`: load for nontrivial test design or when the core cannot establish sufficient regression protection. Routine fixes need only a focused behavioral test with an independently justified expected result.
+- `references/post-implementation-review.md`: load when independent review is required, receiving its findings, or learning from a confirmed missed finding.
+- `references/python-testing-rules.md`: load when Python fixture, collaborator or test-double choices require guidance; do not load solely because the project uses Python.
 - `references/validation-rules.md`: also load for disputed regression attribution or claims that a configured or fixture-driven runtime effect occurred.
 
 Supporting templates:

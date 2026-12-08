@@ -253,8 +253,10 @@ Write tests for the selected code.
 
 ## Feature Completion Review
 
-Delivery now requests a fresh-context review of the complete feature after
-validation. The existing review skill checks requirements, correctness,
+Delivery performs a bounded self-check after validation. High-risk changes,
+explicit review requirements or concrete concerns needing independent judgment
+trigger fresh-context review of the complete feature. Routine changes do not
+require delegation. The existing review skill checks requirements, correctness,
 integration and simplicity. A second reviewer is conditional on a named
 structural question; findings are verified before fixes and followed by one
 bounded re-review. Without fresh-context capability, the result explicitly

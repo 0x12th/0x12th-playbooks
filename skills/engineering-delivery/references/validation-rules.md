@@ -34,7 +34,7 @@ Choose validation by risk:
 
 ## Regression Attribution
 
-When attribution is disputed, compare a trusted baseline and changed behavior with the same inputs and controlled dependency responses, noting where their paths diverge. An unchanged crashing line can contain an old failure-handling gap that the change newly triggers. Do not remove feature changes or disturb the user's checkout just to isolate the check; if a safe comparison is unavailable, say which part of the attribution remains unverified.
+When attribution is disputed, compare a trusted baseline and changed behavior with the same inputs and controlled dependency responses, noting where their paths diverge. An unchanged crashing line can contain an old failure-handling gap that the change newly triggers. Never temporarily overwrite, swap, or restore files in the user's working tree to obtain baseline behavior, even with a cleanup trap. Prefer testing before production edits or use a safe isolated copy with equivalent inputs and dependencies; if unavailable, report the missing baseline.
 
 ## Runtime Effect Claims
 
@@ -63,7 +63,7 @@ State confidence in proportion to validation:
 
 Report:
 
-- Commands run
+- Relevant checks and their scope (command names only when useful)
 - Pass/fail result
 - Any skipped validation and why
 - Any residual risk that matters
