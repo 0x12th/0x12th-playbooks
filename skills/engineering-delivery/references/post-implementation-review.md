@@ -1,6 +1,8 @@
 # Post-Implementation Review
 
-Use after feature or behavior-changing implementation and meaningful validation.
+Use when independent completion review is required by the risk-based policy in
+`SKILL.md`, after meaningful validation. Do not start a review cycle solely
+because behavior changed.
 Delivery coordinates the cycle; `engineering-code-review` owns the read-only
 assessment. An implementation request covers this assessment and confirmed
 in-scope fixes. Existing authorization boundaries still govern optional changes,
