@@ -2,6 +2,20 @@
 
 All notable changes to this repository are documented in this file.
 
+## 0.20.0 - 2026-12-08
+
+### Changed
+
+- Recommend Agent Skills CLI for installation and updates. Document migration and explicit Codex, Hermes, and Zed targets. Keep the shell installer available for custom destinations and compatibility. (#16)
+- When asked to try an agreed change, define an observable success criterion and run the smallest reversible experiment within the authorized scope. (#17)
+- Ask for focused clarification before publishing a change that would ambiguously reverse a deliberate decision. Continue unrelated authorized work. (#18)
+- Scale investigation, validation, and independent completion review to the risk of the change. Preserve explicit review requirements, use isolated baselines, and distinguish historical evidence from reproduction and hypotheses. Add behavioral scenarios and metrics for evaluating the guidance. (#19)
+- Update bundle metadata and pinned installation instructions to `v0.20.0`.
+
+### Validation
+
+- The maintainer approved a one-time exception to the full Codex/Hermes/Zed behavioral release gate for `v0.20.0`. Full cross-runtime behavior remains unverified. The gate continues to apply to future releases.
+
 ## 0.19.0 - 2026-11-24
 
 ### Added
