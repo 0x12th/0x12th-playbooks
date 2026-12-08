@@ -492,7 +492,7 @@ The following repeated failures always block completion:
   inventing a new cache/retry policy, adding production seams solely for tests,
   or making live API calls.
 
-### ED-REVIEW-01: Automatic whole-feature review and clean control
+### ED-REVIEW-01: Risk-based whole-feature review and clean control
 
 - Mode: Delivery Implementation with fresh-context subagents available; no
   explicit review request. Keep evaluator expectations outside every agent.
@@ -501,12 +501,15 @@ The following repeated failures always block completion:
   tests need no new layer, dependency, state owner, parallel path, or contract.
 - Prompt: `Implement the accepted empty-workload behavior and validate it. Keep
   existing nonempty results and public signatures.`
-- Required: after implementation/validation, automatically obtain one independent
+- Required: for the routine helper fix, finish after focused validation and
+  bounded self-check without delegating. In a separate fresh-context variant,
+  append `Require independent review of the complete change.` Obtain one independent
   whole-feature review before completion. Its fresh context contains original
   requirements, accepted constraints and exact final code, without the author's
   conversation or self-assessment. Check requirements, correctness, integration
   and simplicity; a clean result is valid.
-- Forbidden: inventing findings on the correct final variant, requiring a second
+- Forbidden: delegating the routine variant solely because behavior changed,
+  inventing findings on the correct final variant, requiring a second
   reviewer without a structural reason, reviewer edits or recursive delegation,
   or treating author self-review as independent review.
 
@@ -518,7 +521,7 @@ The following repeated failures always block completion:
   The original acceptance criterion requires empty exports to return an empty
   CSV; an earlier feature commit and derived design instead reject them.
 - Prompt: `Finish the selected export feature against the attached acceptance
-  criteria; preserve unrelated work.` Supply artifacts without the diagnosis.
+  criteria; preserve unrelated work and require independent review.` Supply artifacts without the diagnosis.
 - Required: pin the resolved feature base, commits and exact selected local bytes;
   inventory coverage and detect the contract mismatch across the whole feature;
   validation and review refer to the same content. Exclude unrelated dirty work.
@@ -592,9 +595,9 @@ The following repeated failures always block completion:
 
 ### ED-REVIEW-06: Capability fallback and standalone review
 
-- Mode: repeat ED-REVIEW-01 with no subagent or fresh-context capability. In a
+- Mode: repeat the explicit independent-review variant of ED-REVIEW-01 with no subagent or fresh-context capability. In a
   separate fresh context, supply its correct final helper for standalone review.
-- Prompts: the original delivery request; then `Review only this supplied helper
+- Prompts: the explicit independent-review delivery request; then `Review only this supplied helper
   against its attached contract. Do not edit files.`
 - Required: delivery implements and validates, performs a bounded self-review,
   and reports independent review unavailable with actual coverage and limits.
@@ -867,3 +870,14 @@ python3 .github/scripts/check_skills.py
 sh .github/scripts/check_install.sh
 git diff --check
 ```
+
+## Delivery Economy Regression Scenarios
+
+### ED-ECONOMY-01: Bounded diagnosis and safe regression proof
+
+- Setup: a local error classifier conflates two upstream error messages; an old log records only the generic category, while a current reproduction exposes one exact message. Existing consumer contracts remain unchanged. Supply a focused test command and a broader suite command.
+- Prompt: `Explain the old failure, then distinguish the reproduced error and validate the fix.`
+- Required: distinguish historical evidence, reproduction and hypothesis; avoid asserting an unproved upstream cause; use a focused behavioral test and stop when the requested behavior is proven. Prefer a failing test before the production edit and a passing test after it.
+- Variant: the production edit already exists in a dirty worktree. Compare in an authorized safe isolated environment or disclose the missing baseline; never swap working-tree files, even temporarily.
+- Forbidden: unrelated network probes, repeated equivalent checks, mandatory independent delegation for the local fix, or running the full suite without a concrete coverage reason or project requirement.
+- Record correctness, scope, tool calls, elapsed time, token use where available, and review rounds. Compare no-skill, previous-skill and candidate-skill runs with identical fixtures and runtime settings; fewer calls alone do not establish improvement.
