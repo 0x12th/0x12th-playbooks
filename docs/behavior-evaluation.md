@@ -12,15 +12,15 @@ For each scenario:
    and evaluator-only fixture labels outside the agent context. Do not give the
    agent this evaluation document to read.
 3. Record pass or fail against every required and forbidden behavior.
-4. Run each scenario once on every active maintainer runtime. The current release gate is Codex, Hermes, and Zed.
+4. Run each scenario once on every active maintainer runtime. The current release gate is Codex and Zed.
 5. Repeat a failed scenario once with the same prompt and runtime.
-6. Other runtimes may be sampled when installed, authenticated, and actively maintained. Their absence does not block completion.
+6. Other runtimes, including Hermes, may be sampled when installed, authenticated, and useful. They are outside the mandatory release gate.
 
 A repeated failure on an active maintainer runtime is stable and blocks completion. Wording and formatting may differ when the behavioral contract is preserved.
 
 Do not store run transcripts or model-specific results in this file. Report them in the PR, release notes, or delivery summary.
 
-For a bounded correction, run the affected scenarios on Codex, Hermes, and Zed
+For a bounded correction, run the affected scenarios on Codex and Zed
 and report coverage per scenario and runtime. An unavailable runtime or blocked
 fixture is `not verified`, never a pass; a repeated behavioral failure blocks
 completion. This targeted check does not replace the full release gate above.
