@@ -56,7 +56,7 @@ findings, review rounds and human time. A same-model fresh-context comparison is
 a useful starting point before changing models. Do not equate more comments or
 implementer agreement with quality. Use [Behavior Evaluation](behavior-evaluation.md)
 for the maintainer method and capability coverage; local probes do not replace
-the Codex/Hermes/Zed release gate.
+the Codex/Zed release gate.
 
 ## Source Approaches
 
