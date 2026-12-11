@@ -334,5 +334,5 @@ python3 .github/scripts/check_skills.py
 sh .github/scripts/check_install.sh
 ```
 
-Behavioral skill changes should also be checked on the active maintainer
+Behavioral skill changes should also be checked on the required Codex and Zed
 runtimes defined in `docs/behavior-evaluation.md`.

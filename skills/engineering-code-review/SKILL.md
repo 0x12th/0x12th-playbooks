@@ -7,7 +7,7 @@ description: >-
   audit existing review comments; or
   prepare review comments without posting them. Focus on confirmed
   bugs, regressions, accepted requirements, security, compatibility, tests,
-  and merge risk. Do not use to decide product scope/value, technical design,
+  implementation simplicity, and merge risk. Do not use to decide product scope/value, technical design,
   or project architecture/readiness even if code or a PR is attached; nor for
   PRD review, implementation or fixes, merge-conflict resolution, generic
   validation, CI diagnosis, or PR preparation.
@@ -76,7 +76,7 @@ For an isolated function, snippet or selected file (not a change-set comparison)
 
 1. Review the exact supplied text and stated contract; this is the review snapshot.
 2. Inspect direct dependencies only if a material conclusion needs them; otherwise stop locally.
-3. Report supported findings with location, trigger, impact, minimal fix direction and confidence. Do not invent missing input contracts.
+3. Calibrate relevant risks and check implementation simplicity using Review Discipline below; report supported findings with location, trigger, impact, minimal fix direction and confidence. Do not invent missing input contracts.
 4. Lead with a verdict for that selected scope and state material validation limits. A short verdict plus findings/limits is enough; no empty report sections.
 
 No Git refs/OIDs, provider discovery, CI/discussion inventory or large-change ledger
@@ -95,7 +95,7 @@ For diffs, patches, commits, branches, working-tree changes and MR/PRs, use this
 5. Acquire the change set and evidence, recording completeness per channel.
 6. Gather requirements, repository standards, CI, and discussions when relevant and available.
 7. Inventory changed files and identify high-risk areas.
-8. Review through relevant risk lenses.
+8. Calibrate review depth and review relevant risk lenses, including implementation simplicity for the requested scope.
 9. Expand only through a bounded impact cone.
 10. Perform risk-based validation when safe and useful.
 11. Independently verify and deduplicate existing discussions.
@@ -203,6 +203,22 @@ Tests, builds, linters, formatters, analyzers, hooks, filters, plugins, package-
 
 ## Review Discipline
 
+### Risk-calibrated depth
+
+Before applying risk lenses, infer the current and committed target workload (users, request/job rate, concurrency), deployment topology, replay/retry paths, operation contracts, and consequences of failure from available evidence. Inspect only what can affect the decision; do not require a questionnaire or inventory for every review. Unknown values stay unknown.
+
+Use three depth profiles, not new work modes or severity levels:
+
+- **Basic** (default with limited evidence): verify current behavior and reachable failure paths; avoid speculative production-scale mechanisms.
+- **Production**: for evidenced operational workloads or requirements, examine ordinary retries, concurrent execution, resource constraints and recovery paths.
+- **Critical**: for evidenced high-impact operations or demanding scale/reliability contracts, examine relevant partial failures, races, replay and required guarantees in depth.
+
+Choose per operation or component; explicit requirements and demonstrated risks always override the default. User count alone does not determine impact. Correctness, security, data integrity, and accepted contracts apply at every depth. Never infer a large workload, distributed deployment, or required guarantee from missing context. Do not downgrade a reachable defect merely because the service is small.
+
+For idempotency, concurrency, retries, performance and reliability findings, identify the actual or contract-supported trigger, affected effect/state, plausible exposure and concrete consequence. Account for existing safeguards and runtime guarantees. Recommend the smallest sufficient fix; do not require a distributed lock, idempotency key/store, queue, cache or extra abstraction without a demonstrated need. Missing scale evidence alone is not a finding or blocker; ask a targeted question only if its answer materially affects merge safety. See `references/review-rules.md` for calibration examples.
+
+### Review lenses
+
 Inspect relevant changes independently for:
 
 - requirements and scope compliance;
@@ -214,7 +230,10 @@ Inspect relevant changes independently for:
 - performance and resource use when relevant;
 - tests and correctly attributed CI evidence;
 - documented repository standards;
+- implementation simplicity and integration: compare changed behavior against a smaller viable option or existing mechanism where applicable;
 - maintainability only when delivery impact is concrete.
+
+Check avoidable complexity in every general review within scope: unnecessary layers, wrappers, extensibility, configuration, duplicated mechanisms, speculative defenses and test/operational burden. A finding requires a concrete consequence and a simpler feasible remedy that preserves accepted guarantees and compatibility. Keep optional cleanups non-blocking; block only for a demonstrated merge-safety issue. Do not judge by line count or force a finding when none is supported.
 
 Aggregate into one prioritized report. Do not produce competing Standards and Spec reviews, and deduplicate symptoms that share one root cause.
 
@@ -267,7 +286,7 @@ Verdict: Pass | Changes required | Blocked by missing evidence
 
 Scope:
 - reviewed target and pinned snapshot
-- mode/focus
+- mode/focus and material risk assumptions, when they affect the verdict
 - material limitations
 
 Blocking findings:
