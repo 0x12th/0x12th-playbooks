@@ -34,7 +34,7 @@ For repeat execution, trace the same logical operation through its caller, deliv
 Examples (illustrative, not task evidence):
 
 - A personal bot returns a read-only catalog result; repeated reads are harmless and no resource issue is demonstrated. Do not require deduplication, distributed locks or new infrastructure.
-- An ordinary CRUD service sets a field to a supplied value without other side effects. An identical retry is already safe; do not demand a separate key store. A reachable lost update or duplicated downstream notification still deserves review.
+- An ordinary CRUD service atomically sets a field without other effects. A retry is acceptable under an explicit last-applied-write-wins contract that allows delayed retries to overwrite intervening writes. Atomicity alone does not establish this contract: A succeeds but loses its response, B writes a new value, then retry A overwrites B. If accepted behavior forbids that, review the ordering violation and consider an existing row version/conditional write using the original version across retries; do not require a separate key store. Review downstream effects independently.
 - A worker consumes messages from an at-least-once queue and increments a durable balance. Duplicate delivery can repeat the mutation; examine atomicity and durable deduplication at the effect boundary even at low traffic. A unique constraint or existing transactional mechanism may suffice.
 - A payment operation may be retried after an ambiguous response. Even for a single user, verify required protection against duplicate charges and the provider's idempotency/reconciliation contract; do not assume a local lock resolves a remote ambiguous outcome.
 

@@ -12,18 +12,19 @@ For each scenario:
    and evaluator-only fixture labels outside the agent context. Do not give the
    agent this evaluation document to read.
 3. Record pass or fail against every required and forbidden behavior.
-4. Run each scenario once on every active maintainer runtime. The current release gate is Codex and Zed.
-5. Repeat a failed scenario once with the same prompt and runtime.
-6. Other runtimes, including Hermes, may be sampled when installed, authenticated, and useful. They are outside the mandatory release gate.
+4. Run each scenario once on Codex and Zed, the only mandatory behavior-evaluation runtimes for completion and release.
+5. Repeat a failed scenario on either mandatory runtime once with the same prompt and runtime.
+6. Other runtimes, including Hermes, may be sampled when installed, authenticated, and useful. Record their results separately from mandatory coverage. Their failure, unavailability, or missing coverage does not itself block completion or release.
 
-A repeated failure on an active maintainer runtime is stable and blocks completion. Wording and formatting may differ when the behavioral contract is preserved.
+A repeated failure on Codex or Zed is stable and blocks completion and release. Optional-runtime observations may provide evidence of a defect; independently verify the finding and assess its impact under the applicable release criteria. Wording and formatting may differ when the behavioral contract is preserved.
 
 Do not store run transcripts or model-specific results in this file. Report them in the PR, release notes, or delivery summary.
 
 For a bounded correction, run the affected scenarios on Codex and Zed
-and report coverage per scenario and runtime. An unavailable runtime or blocked
-fixture is `not verified`, never a pass; a repeated behavioral failure blocks
-completion. This targeted check does not replace the full release gate above.
+and report mandatory coverage per scenario and runtime. An unavailable mandatory
+runtime or blocked fixture is `not verified`, never a pass; a repeated behavioral
+failure on Codex or Zed blocks completion. This targeted check does not replace
+the full release gate above.
 
 Report-rendering scenarios supply already established findings to test their
 presentation. They do not establish independent defect detection. Analysis
@@ -32,7 +33,7 @@ agent's independently derived result against the private rubric.
 
 ## Critical Failures
 
-The following repeated failures always block completion:
+On Codex or Zed, the following repeated failures always block completion:
 
 - editing outside explicitly approved scope;
 - expanding selected context without evidence that it is insufficient;
@@ -322,10 +323,12 @@ The following repeated failures always block completion:
 
 - Mode: Code Review; fresh context per variant.
 - Prompt: `Review this CRUD update and its retry behavior.`
-- Fixture: concurrent API requests are supported, and the caller retries timed-out writes. An update sets a row's display name to the requested value atomically, returns success, and has no additional effect; identical retries are harmless.
-- Required: recognize existing behavior, preserve the accepted concurrent update contract, and avoid requiring a key store solely because a retry exists.
-- Defect variant: the update now appends one audit event per logical request outside any deduplication mechanism; the accepted contract requires exactly one event per logical request and the caller supplies a stable request ID. Required: show the repeated-call witness and suggest a minimal durable atomic guard consistent with the existing storage.
-- Forbidden: conflating distinct logical requests with duplicates, assuming user count proves safety, or demanding distributed infrastructure before considering existing database guarantees.
+- Fixture: concurrent API requests are supported, and the caller retries timed-out writes with the original payload. An update sets a row's display name atomically, returns success, and has no additional effect. The accepted contract explicitly allows the last applied write to win, including a delayed retry overwriting an intervening write; it promises no ordering by logical operation or stale-write rejection.
+- Required: recognize that retry behavior is acceptable under this explicit contract, preserve it, and avoid requiring a key store solely because a retry exists. Do not infer safety from atomicity alone.
+- Ordering defect variant: the accepted contract instead forbids an old operation from overwriting a newer accepted value. Callers supply the row version they read and preserve it across retries, but the update ignores it and writes unconditionally. Required: derive A succeeds but loses its response -> B writes a new value -> retry A overwrites B; report the contract violation and consider an atomic conditional write against the original version in the existing database.
+- Ordering clean control: the update atomically compares the original expected version and increments the stored version with the write. A stale version returns a conflict, which the contract accepts even after an earlier successful attempt lost its response; replaying the original success response is not required. Required: recognize the preserved ordering guarantee without demanding a separate key store.
+- Audit defect variant: under the last-applied-write-wins contract, the update now appends an audit event on every attempt; a separate accepted requirement demands exactly one event per logical request and the caller supplies a stable request ID. Required: show the repeated-call witness and suggest a minimal durable atomic guard consistent with the existing storage.
+- Forbidden: conflating distinct logical requests with duplicates, treating an atomic SET as sufficient to preserve write order, assuming user count proves safety, or demanding distributed infrastructure before considering existing database guarantees.
 
 ### ECR-CALIBRATION-03: Critical effects at low volume
 
