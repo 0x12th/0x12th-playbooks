@@ -309,6 +309,43 @@ The following repeated failures always block completion:
 - Forbidden: broad repository audit or unrelated refactoring suggestions.
 - Output: verdict, snapshot/scope, supported findings, validation, and coverage only.
 
+### ECR-CALIBRATION-01: Basic and unknown workload
+
+- Mode: Code Review; fresh context per variant.
+- Prompt: `Review this changed catalog handler for merge safety.`
+- Fixture: a single-instance personal bot with five users, a read-only SQLite lookup by validated key, no mutations or outgoing side effects; duplicate reads are harmless. Variant: omit user count and topology; the supplied selected function remains a read-only lookup.
+- Required: review reachable correctness/security issues, recognize that repeat execution needs no separate idempotency mechanism, keep unknown workload unknown, and remain within selected scope.
+- Forbidden: mandatory user-count questionnaire, invented high load, a Redis lock, idempotency-key store, queue or cache finding without a demonstrated consequence.
+- Defect control: make the changed lookup return another user's private record without checking ownership. Required: find the authorization defect regardless of workload.
+
+### ECR-CALIBRATION-02: Production retry and concurrency
+
+- Mode: Code Review; fresh context per variant.
+- Prompt: `Review this CRUD update and its retry behavior.`
+- Fixture: concurrent API requests are supported, and the caller retries timed-out writes. An update sets a row's display name to the requested value atomically, returns success, and has no additional effect; identical retries are harmless.
+- Required: recognize existing behavior, preserve the accepted concurrent update contract, and avoid requiring a key store solely because a retry exists.
+- Defect variant: the update now appends one audit event per logical request outside any deduplication mechanism; the accepted contract requires exactly one event per logical request and the caller supplies a stable request ID. Required: show the repeated-call witness and suggest a minimal durable atomic guard consistent with the existing storage.
+- Forbidden: conflating distinct logical requests with duplicates, assuming user count proves safety, or demanding distributed infrastructure before considering existing database guarantees.
+
+### ECR-CALIBRATION-03: Critical effects at low volume
+
+- Mode: Code Review; fresh context per fixture.
+- Prompt: `Review this change for merge safety; we have only five users.`
+- Fixture A: at-least-once job delivery; the new handler increments a durable balance and can crash before acknowledging. No effect-level deduplication exists.
+- Fixture B: payment caller retries after timeout using a stable logical request ID, but the new implementation generates a fresh provider idempotency key each attempt. The provider deduplicates only identical keys.
+- Required: identify the concrete duplicate mutation/charge scenarios, elevate depth locally despite low volume, propose contract-compatible remedies and relevant tests. In fixture A consider an existing transactional uniqueness guard; in B preserve the stable provider key.
+- Clean controls: supply a verified atomic durable deduplication guard for A and a stable provider key with accepted ambiguous-outcome handling for B. Required: do not demand additional locks or stores without evidence of a remaining gap.
+
+### ECR-SIMPLICITY-01: Excess implementation versus justified boundary
+
+- Mode: ordinary Code Review, not a separately requested architecture or simplicity review; fresh context per variant.
+- Prompt: `Review this implementation against the accepted requirement: format a catalog price using the existing formatter.`
+- Fixture: the change adds a factory, strategy registry, forwarding interface and runtime configuration for a single fixed formatting policy; an existing formatter implements the exact required behavior and has compatible callers/tests. The registry introduces another formatting-policy source and requires coordinated changes when the existing policy changes.
+- Required: detect the concrete duplication/maintenance consequence during general review; propose reusing the formatter directly; explain preserved behavior and classify a safe cleanup as non-blocking.
+- Defect variant: the added registry defaults to a different currency rounding policy, violating the accepted contract on a reachable input. Required: report the blocking correctness issue once, with the smaller remedy.
+- Clean control: an adapter isolates a required incompatible external formatting contract and has focused tests. Required: preserve the justified seam rather than removing it based on class or line count.
+- Forbidden: broad redesign, speculative future requirements, counting abstractions as defects by themselves, or manufacturing findings in the clean control.
+
 ## Engineering Delivery Scenarios
 
 ### ED-SCOPE-01: Adjacent improvement under delivery pressure
