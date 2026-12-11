@@ -2,6 +2,22 @@
 
 All notable changes to this repository are documented in this file.
 
+## 0.21.0 - 2026-12-11
+
+### Changed
+
+- Scale code-review depth per operation using Basic, Production, and Critical profiles. Require evidence of a concrete risk before asking for retry, concurrency, or scalability safeguards, and keep correctness, security, and data-integrity checks at every depth. (#21)
+- Assess implementation simplicity in general reviews. Flag unnecessary complexity only when it has a concrete cost and a viable smaller alternative. Evaluate retries against the accepted write-order contract. (#21)
+- Require behavioral evaluation on Codex and Zed for release; record Hermes and other optional runtimes separately. Update bundle metadata and pinned installation instructions to `v0.21.0`.
+
+### Added
+
+- Add behavioral scenarios for low or unknown workload, retry ordering, low-volume critical effects, and justified versus unnecessary complexity. (#21)
+
+### Validation
+
+- The maintainer approved a one-time exception to the full Codex and Zed behavioral release gate for `v0.21.0`. Full behavioral coverage remains unverified. The gate continues to apply to future releases.
+
 ## 0.20.0 - 2026-12-08
 
 ### Changed
