@@ -81,6 +81,12 @@ For an isolated function, snippet or selected file (not a change-set comparison)
 
 No Git refs/OIDs, provider discovery, CI/discussion inventory or large-change ledger
 is required for standalone code. No tools is not itself missing code evidence.
+
+If a concrete failure could change the verdict and the supplied contract does not
+establish whether its triggering input is allowed, describe the failure and ask
+directly whether that input is supported. Use `Blocked by missing evidence` when
+the answer is needed to decide merge safety.
+
 Use the shared trust, finding and verdict rules below; change attribution and
 provider discussion status apply only when a change or discussion is actually reviewed.
 
