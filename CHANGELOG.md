@@ -2,6 +2,18 @@
 
 All notable changes to this repository are documented in this file.
 
+## 0.21.1 - 2026-12-13
+
+### Fixed
+
+- Include a focused regression scenario with each confirmed blocking finding in a Critical operation. Describe the failure sequence and the invariant to assert within that finding. (#23)
+- Ask whether the triggering input is supported and block the selected-code verdict when the missing contract determines merge safety. (#25)
+- Define the formatter simplicity evaluation by output equivalence. Keep a separate control where the architecture explicitly requires delegation to the existing formatter. (#23)
+
+### Validation
+
+- The maintainer approved a one-time exception to the full Codex and Zed behavioral release gate for `v0.21.1`. Both clients passed 26 of 70 groups across the evaluated revisions. Eleven groups passed on the released skill revision, fifteen have passing evidence on earlier revisions, and forty-four have no completed evaluation. The full gate applies to future releases.
+
 ## 0.21.0 - 2026-12-11
 
 ### Changed
