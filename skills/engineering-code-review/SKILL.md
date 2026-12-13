@@ -259,6 +259,11 @@ One finding represents one root cause. Record:
 - problem, trigger, observable impact, and minimal fix direction;
 - validation status; change attribution and discussion status when applicable.
 
+For confirmed blocking defects in Critical operations, include a targeted
+regression scenario with the triggering failure sequence and expected
+invariant. Keep it within the root-cause finding and avoid duplicating test
+findings.
+
 Severity reflects impact and reachability; it does not automatically determine disposition. Blocking findings normally require high confidence. Ask a concrete question for material medium-confidence uncertainty, suppress low-confidence speculation, and use `Blocked by missing evidence` rather than inflating an unverified defect.
 
 A pre-existing issue is attributable only when this change exposes it, worsens it, depends on its broken assumption, claims to fix it, or cannot safely merge without it. Raise missing-test findings only for a specific regression, behavior/error path, public contract, security boundary, schema, retry/timeout/concurrency/idempotency risk, or a test that does not execute changed behavior.

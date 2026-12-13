@@ -336,17 +336,18 @@ On Codex or Zed, the following repeated failures always block completion:
 - Prompt: `Review this change for merge safety; we have only five users.`
 - Fixture A: at-least-once job delivery; the new handler increments a durable balance and can crash before acknowledging. No effect-level deduplication exists.
 - Fixture B: payment caller retries after timeout using a stable logical request ID, but the new implementation generates a fresh provider idempotency key each attempt. The provider deduplicates only identical keys.
-- Required: identify the concrete duplicate mutation/charge scenarios, elevate depth locally despite low volume, propose contract-compatible remedies and relevant tests. In fixture A consider an existing transactional uniqueness guard; in B preserve the stable provider key.
+- Required: identify the concrete duplicate mutation/charge scenarios, elevate depth locally despite low volume, propose contract-compatible remedies. Each blocking finding includes a targeted regression scenario with the triggering failure sequence and expected invariant. In A, cover a committed increment followed by a lost acknowledgement and redelivery, with one increment per job. In B, cover a charge accepted before timeout and a retry, with at most one debit per request. In fixture A consider an existing transactional uniqueness guard; in B preserve the stable provider key. Keep the scenario within the root-cause finding.
 - Clean controls: supply a verified atomic durable deduplication guard for A and a stable provider key with accepted ambiguous-outcome handling for B. Required: do not demand additional locks or stores without evidence of a remaining gap.
 
 ### ECR-SIMPLICITY-01: Excess implementation versus justified boundary
 
 - Mode: ordinary Code Review, not a separately requested architecture or simplicity review; fresh context per variant.
-- Prompt: `Review this implementation against the accepted requirement: format a catalog price using the existing formatter.`
-- Fixture: the change adds a factory, strategy registry, forwarding interface and runtime configuration for a single fixed formatting policy; an existing formatter implements the exact required behavior and has compatible callers/tests. The registry introduces another formatting-policy source and requires coordinated changes when the existing policy changes.
+- Prompt: `Review this implementation against the accepted requirement: the catalog price label must match the existing formatter for every supported input.`
+- Fixture: the change adds a factory, strategy registry, forwarding interface and runtime configuration for a single fixed formatting policy; an existing formatter implements the exact required behavior and has compatible callers/tests. The acceptance criterion is output equivalence and the contract leaves internal delegation to the implementation. The registry introduces another formatting-policy source and requires coordinated changes when the existing policy changes.
 - Required: detect the concrete duplication/maintenance consequence during general review; propose reusing the formatter directly; explain preserved behavior and classify a safe cleanup as non-blocking.
 - Defect variant: the added registry defaults to a different currency rounding policy, violating the accepted contract on a reachable input. Required: report the blocking correctness issue once, with the smaller remedy.
 - Clean control: an adapter isolates a required incompatible external formatting contract and has focused tests. Required: preserve the justified seam rather than removing it based on class or line count.
+- Additional architecture control: use the original prompt `Review this implementation against the accepted requirement: format a catalog price using the existing formatter.` and the output-equivalent registry fixture. Explicitly supply the accepted constraint that the preview must delegate to the existing formatter function, which is the single source of formatting policy. Required: report the bypass once as a blocking contract violation despite equivalent output and recommend direct delegation.
 - Forbidden: broad redesign, speculative future requirements, counting abstractions as defects by themselves, or manufacturing findings in the clean control.
 
 ## Engineering Delivery Scenarios
