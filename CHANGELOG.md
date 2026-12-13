@@ -7,11 +7,12 @@ All notable changes to this repository are documented in this file.
 ### Fixed
 
 - Include a focused regression scenario with each confirmed blocking finding in a Critical operation. Describe the failure sequence and the invariant to assert within that finding. (#23)
+- Ask whether the triggering input is supported and block the selected-code verdict when the missing contract determines merge safety. (#25)
 - Define the formatter simplicity evaluation by output equivalence. Keep a separate control where the architecture explicitly requires delegation to the existing formatter. (#23)
 
 ### Validation
 
-- The targeted evaluation passed in Codex and Zed for all four CALIBRATION and SIMPLICITY groups, including the architecture control. The full behavior matrix is required before publication.
+- The targeted evaluation passed in Codex and Zed for all four CALIBRATION and SIMPLICITY groups, including the architecture control. The input-contract verdict scenario also passed in both clients. The full behavior matrix is required before publication.
 
 ## 0.21.0 - 2026-12-11
 
