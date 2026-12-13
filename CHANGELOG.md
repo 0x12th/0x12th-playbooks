@@ -2,7 +2,7 @@
 
 All notable changes to this repository are documented in this file.
 
-## 0.21.1 - Unreleased
+## 0.21.1 - 2026-12-13
 
 ### Fixed
 
@@ -12,7 +12,7 @@ All notable changes to this repository are documented in this file.
 
 ### Validation
 
-- The targeted evaluation passed in Codex and Zed for all four CALIBRATION and SIMPLICITY groups, including the architecture control. The input-contract verdict scenario also passed in both clients. The full behavior matrix is required before publication.
+- The maintainer approved a one-time exception to the full Codex and Zed behavioral release gate for `v0.21.1`. Both clients passed 26 of 70 groups across the evaluated revisions. Eleven groups passed on the released skill revision, fifteen have passing evidence on earlier revisions, and forty-four have no completed evaluation. The full gate applies to future releases.
 
 ## 0.21.0 - 2026-12-11
 
