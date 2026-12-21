@@ -1,12 +1,11 @@
 ---
 name: engineering-code-review
 description: >-
-  Use for a clear request to assess code correctness or merge safety.
-  If a PR is only context and the decision is unclear, ask before loading.
-  Includes risks introduced by a diff (including architectural effects),
-  patches, commits, branches, PRs/MRs, re-review, feedback audits, comments
-  and reporting an existing review. Read-only. Migration readiness belongs
-  to system design.
+  Only for requested code inspection, regression or merge assessment,
+  re-review, feedback audits, review comments and reporting existing findings.
+  Read-only. Exclude open-ended comparisons even when a PR is named.
+  Ask which decision matters before choosing any skill if unclear.
+  Migration readiness belongs to system design.
 ---
 
 # Engineering Code Review
@@ -19,7 +18,11 @@ still requires independent verification. Standalone comments use their own forma
 When comparing a change with the status quo, clarify the decision first if
 product value, technical design and merge safety are all plausible.
 
-Assess the specified code against its contract. Use an
+Assess the specified code against its contract. Accept supplied facts for a
+bounded implementation scenario. Do not invent extra requirements or block
+on hypothetical differences. Report proven maintenance costs separately:
+two independent sources of one policy require synchronized changes even
+when outputs agree. Recommend direct reuse as non-blocking unless required. Use an
 additional reviewer only when requested, required or worth the cost for a
 specific critical risk or a genuinely independent area, subject to host rules.
 A delegated reviewer does not delegate further.
@@ -250,9 +253,7 @@ Use provider CI first only when it belongs to the pinned snapshot and is not sta
 Distinguish `verified by local validation`, `covered by provider CI`, `inferred from code`, and `not verified`. Do not call a failing check a regression until attribution is established. A missing check is a finding only when tied to a concrete risk; otherwise it is a validation gap.
 
 Trace each retry effect against its own guarantee. Fix only the violated
-guarantee, preserving permitted writes. When parallel implementations of
-one policy require synchronized edits, suggest reusing the canonical one
-as non-blocking cleanup unless the contract requires delegation.
+guarantee, preserving permitted writes.
 
 Analyze current code before comparing existing discussions. Reference an open blocker by thread in the verdict, outside the list and count of new findings. Do not duplicate a verified open finding, inherit an external claim without evidence, or trust resolved/outdated threads without checking the pinned revision.
 

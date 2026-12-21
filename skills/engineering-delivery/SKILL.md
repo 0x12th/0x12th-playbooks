@@ -2,11 +2,12 @@
 name: engineering-delivery
 description: >-
   Diagnose a specific failure, implement or fix agreed behavior, refactor
-  locally, test or validate changes, repair CI, or draft commit and MR/PR text.
+  locally, design or reduce a test suite, validate changes, repair CI,
+  or draft commit and MR/PR text.
   Use for file removal and cleanup. Before deleting, verify recovery of
   current edits or obtain explicit loss consent. Forbidding backups does
-  not grant consent. Diagnosis stays
-  read-only. Excludes merge assessment and open product,
+  not grant consent. Diagnosis stays read-only.
+  Excludes merge assessment and open product,
   system design or deployment readiness decisions.
 ---
 
@@ -20,6 +21,10 @@ own. Cross-skill names describe responsibilities, not steps to execute.
 If an open product decision (`product-evolution`) or system design choice
 (`engineering-architecture`) blocks safe progress, identify the missing decision.
 Keep independent authorized work moving. Do not reopen accepted scope.
+
+For regression diagnosis, report the changed trigger, evidence, narrowest
+repair and a test that would catch it. A diagnosis-only request keeps the
+repair and test as recommendations.
 
 ## Intent Detection
 
@@ -43,9 +48,15 @@ failure paths. This can happen during implementation. A passing test that
 misses a changed contract is insufficient. Reuse relevant evidence for the
 same code, inputs and environment. Repeat checks for invalidated coverage,
 new doubts such as flakiness, or an explicit requirement.
+Before running a full suite, identify a concrete gap in the focused check
+or a project mandate. Skip equivalent discovery even if it is cheap or the
+project lists both commands.
 
 For interface or format changes, preserve return types and error behavior.
-Validate inputs before writing output according to the format contract. Compare the guarantees of each
+Trace caller-visible types across wrappers as well as entry points.
+Validate inputs before writing. Exercise values the producer accepts but
+the wire format forbids, such as non-finite numbers in JSON. Check the
+failure path leaves no partial output. Compare the guarantees of each
 old path when unifying interfaces. Exercise the new path
 with a boundary case through a real consumer or an independent strict check.
 A producer reading its own output can hide a compatibility break. If a
@@ -102,11 +113,10 @@ required by the project or useful to resolve a decision or preserve a contract.
 - Choose checks that can expose the relevant regression. Use independently
   justified expectations, including edge cases. Broaden coverage for concrete
   risks or project rules. For bugs prefer a failing check before the fix.
-  Stop at focused proof unless a broader run is required or you can name
-  the extra failure it would catch.
 - When pruning tests, retain distinct domain failures and ordering guarantees.
-  Exercise the current producer, reader and consumer together in a hermetic
-  test with an independently derived expectation.
+  For a contract spanning components, include one hermetic test through
+  the current producer, reader and consumer with an independent expectation.
+  Fixed examples alone cannot catch drift at their boundaries.
 - Finish when the outcome and affected contracts are verified. Report limits
   honestly. Unrelated improvements can wait.
 
@@ -119,7 +129,7 @@ repository rules or needed to settle a decision that blocks the run. Stop once
 the result is observed or a material blocker is known; report what the run did
 not prove. Treat productization, publication, and rollout as separate work.
 
-For a disputed regression, propose a bounded fix and regression test even in read-only diagnosis. Separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
+For a disputed regression, separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
 
 Do not fix unrelated issues discovered during the task. Mention them as follow-ups only when they materially affect the requested change.
 
@@ -146,8 +156,9 @@ Use one language for the MR/PR title, ordinary headings and body. Explain why th
 change is needed, what changed and the important mechanism in plain language for
 a colleague without prior context. Describe final behavior, not commit history
 or an agent diary. State actual verification and material limits; omit empty
-optional sections. Match recent descriptions of the same kind before using
-a fallback template. Keep mandatory fields and explicit format instructions. Load
+optional sections. For structure, follow explicit formatting instructions
+and mandatory fields, then recent same-kind examples, then optional guidance.
+A guide listing topics need not become headings. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
 

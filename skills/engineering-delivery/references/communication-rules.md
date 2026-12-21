@@ -21,6 +21,9 @@ no convention is established. Do not silently override mandatory policy, checks
 or required tracker fields; surface a conflict with the requested style. Chat
 continues in the user's language even when the artifact is in another language.
 
+Separate language from layout. For layout, keep explicit instructions and
+required fields. Prefer consistent recent examples over a suggested template.
+
 When conventions are unclear, use a small available sample: recent meaningful
 human commit subjects from the target branch for commits, or up to 2–3 accepted
 MR/PR descriptions for descriptions. Ignore automated/merge boilerplate. Use

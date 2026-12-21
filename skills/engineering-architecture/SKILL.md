@@ -12,6 +12,11 @@ description: >-
 Decide how the system should evolve safely, reducing maintenance, operational,
 migration and cognitive cost. This skill reviews and advises; it does not edit code.
 
+When prioritizing work, separate the first investigation from the first
+fix. For each option, compare urgency and impact against both verification
+cost and total repair cost, including rollout. If repair cost is unknown,
+say how it could change the order before committing to a fix.
+
 If a migration cannot recover from partial failure, block implementation.
 Require a viable rollback or safe mitigation design before work starts.
 Specify how to validate it before rollout. Give this decision even when
@@ -95,8 +100,9 @@ unavailable and apply this core. Keep the limits visible in the decision.
    tests, operational signals or explicit constraints. Never invent traffic, scale,
    incidents, ownership or business requirements. Optional already-available memory
    is supplemental and unverified until corroborated; it cannot expand scope.
-   Pair each unverified runtime control with its smallest check of effective
-   configuration or live evidence. Missing docs do not establish missing controls.
+   For background work, separate application behavior from effective retry
+   policy and monitoring. For each unknown control specify one check, such
+   as inspecting deployed queue settings or verifying active alert rules.
    Missing local configuration alone cannot establish absent runtime controls.
 4. **Compare current state, minimal local improvement and proposed change once.**
    Verify material current pain and expected benefit. Count implementation,
@@ -106,8 +112,7 @@ unavailable and apply this core. Keep the limits visible in the decision.
    evidence that benefit exceeds total cost; do not design for imagined futures.
 5. **Make recommendations testable.** Connect each significant finding to behavior,
    contracts/data, ownership, reliability, delivery impact or real cost. Keep
-   severity, practical priority and confidence distinct. Rank work by impact,
-   urgency, cost to verify and total cost to change. Say what would reorder it. Name the metric, contract
+   severity, practical priority and confidence distinct. Name the metric, contract
    check, test, rehearsal or decision that would prove or disprove a recommendation.
 6. **Assign a technical disposition** to each significant recommendation:
    **Required before implementation**, **Next safe step**, **Defer pending evidence**,
@@ -128,6 +133,9 @@ evidence and limitations, not hidden reasoning, traversal logs or routing narrat
 (unless user/host requires disclosure). No raw patches unless requested.
 
 State confidence and a technical disposition for every significant recommendation.
+When challenging a proposal, include the smallest local alternative alongside
+the status quo even when rejecting the proposal. For a standalone SKILL.md
+installation, disclose missing supporting guidance in the scope limits.
 Use only useful sections: scope, evidence-backed ranked findings with impact and
 minimal action, next safe steps and missing evidence.
 Omit empty sections and roadmaps that merely repeat a decision. Full Review includes the current
@@ -141,9 +149,10 @@ structure or transitions. Keep them focused.
 ## Direct Supporting Resources
 
 Use the core alone when sufficient. Consult the relevant reference for a
-specific question, including review rules for gaps in Full or Readiness coverage. Raw-file installs retain the safeguards above: if a
-partial installation is evident, state which guidance is unavailable in the
-answer and limit affected claims. Do not probe for unrelated files or install anything.
+specific question, including review rules for gaps in Full or Readiness coverage.
+For a project review with unknown installation layout, check that the
+references directory exists without reading its contents. Retain the core safeguards and limit claims
+when guidance is missing. Do not install anything.
 
 | Need | Direct resource |
 |---|---|
