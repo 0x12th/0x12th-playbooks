@@ -45,6 +45,8 @@ Use independent review when required by the user or project. Otherwise choose
 it only when fresh judgment on a specific consequential risk is worth the
 extra cost. High stakes demand stronger evidence. Risk labels alone do not trigger delegation.
 Routine work needs no separate self-review, reviewer or sign-off cycle.
+For required approval, wait for the independent reviewer's final verdict
+on the selected version. A progress message or interrupted review is insufficient.
 
 When permitted, subagents can also pay off for truly parallel work or large
 independent areas. Weigh startup, repeated reading and integration against
@@ -188,6 +190,8 @@ Prefer local, reversible changes.
 
 Before editing shared contracts, public APIs, migrations, deployment configuration, CI pipelines, dependency versions, or generated files, verify that the change is required for the requested task. When a shared client changes how it reports errors, inspect affected callers, exception handlers, foreground/background paths, and existing fallbacks before claiming compatibility; do not invent a new recovery policy.
 
+A blanket rollout instruction can conflict with a narrower safety exception.
+Naming the affected component alone does not waive an unmet prerequisite.
 If the requested change would reverse a verified, still-applicable decision
 and the request does not clearly settle that conflict, name the decision and
 ask one focused question: keep the exception or explicitly reverse it? Keep

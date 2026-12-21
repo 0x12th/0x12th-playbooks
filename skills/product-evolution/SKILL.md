@@ -41,8 +41,8 @@ Start with `SKILL.md` only.
 Load supporting references only when needed:
 
 - `references/routing.md`: use for ambiguous skill boundaries or routing conflicts.
-- `references/decision-model.md`: use for non-trivial prioritization, roadmap, value,
-  effort, risk, or confidence decisions.
+- `references/decision-model.md`: use for arbitration between competing initiatives,
+  including team scoring rules, and complex roadmap, value or risk decisions.
 - `references/modes.md`: use when the output needs a fuller mode-specific structure.
 - `references/evidence-rules.md`: use when assumptions, unknowns, validation, metrics,
   or customer evidence are central.

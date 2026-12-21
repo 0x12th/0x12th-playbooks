@@ -1,16 +1,20 @@
 ---
 name: engineering-architecture
 description: >-
-  Evaluate system design, ownership, architecture quality, migration strategy,
-  technical evolution, capacity, server fit or deployment readiness. Includes
-  general project assessment. Excludes concrete code correctness reviews,
-  debugging, implementation and product prioritization.
+  Evaluate system design, ownership, project quality, migration safety,
+  rollback, technical evolution, capacity or readiness to deploy. Includes
+  reviewing migrations and whole repositories. Use code review for risks
+  introduced by a specific diff. Excludes implementation and product ranking.
 ---
 
 # Engineering Architecture
 
 Decide how the system should evolve safely, reducing maintenance, operational,
 migration and cognitive cost. This skill reviews and advises; it does not edit code.
+
+When a known migration constraint already rules out a safe rollout, give the
+disposition and the recovery and validation prerequisites before requesting
+more evidence. Distinguish readiness from review of an implementation.
 
 ## Boundaries and Intent
 

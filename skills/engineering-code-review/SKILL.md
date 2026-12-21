@@ -2,15 +2,21 @@
 name: engineering-code-review
 description: >-
   Review selected code or a concrete change for correctness and merge safety.
-  Includes diffs, commits, branches, GitHub PRs, GitLab MRs, re-review,
-  auditing feedback and preparing review comments. Read-only. Excludes
-  implementing fixes, drafting PR descriptions and deciding system design.
+  Includes risks introduced by a diff (including architectural effects),
+  patches, commits, branches, PRs/MRs, re-review, feedback audits, comments
+  and reporting an existing review. Read-only. Migration readiness belongs
+  to system design. Clarify the goal of an ambiguous comparison first.
 ---
 
 # Engineering Code Review
 
-Assess the specified code against its contract. Lead with the decision and
-actionable evidence. Ordinary review works directly in this context. Use an
+Lead with `Pass`, `Changes required` or `Blocked by missing evidence`, even
+when rendering an existing review. State the covered scope and limits of
+validation. For supplied results, preserve the facts without a new investigation.
+When comparing a change with the status quo, clarify the decision first if
+product value, technical design and merge safety are all plausible.
+
+Assess the specified code against its contract. Use an
 additional reviewer only when requested, required or worth the cost for a
 specific critical risk or a genuinely independent area, subject to host rules.
 A delegated reviewer does not delegate further.
@@ -68,7 +74,7 @@ For an isolated function, snippet or selected file (not a change-set comparison)
 
 1. Review the exact supplied text and stated contract; this is the review snapshot.
 2. Inspect direct dependencies only if a material conclusion needs them; otherwise stop locally.
-3. Calibrate relevant risks and check implementation simplicity using Review Discipline below; report supported findings with location, trigger, impact, minimal fix direction and confidence. Do not invent missing input contracts.
+3. Calibrate relevant risks and check implementation simplicity using Review Discipline below; report supported findings with location, trigger, impact, minimal fix direction and confidence. If an unstated input constraint determines correctness, ask explicitly whether that input is allowed.
 4. Lead with a verdict for that selected scope and state material validation limits. A short verdict plus findings/limits is enough; no empty report sections.
 
 No Git refs/OIDs, provider discovery, CI/discussion inventory or large-change ledger
