@@ -54,10 +54,12 @@ project lists both commands.
 
 For interface or format changes, trace each old path from input to consumer.
 Preserve caller-visible return types and error behavior across wrappers.
-Test a boundary value through the public entry point and a strict consumer.
-If a downstream format rejects an accepted option, resolve the mismatch
-before expensive work begins. Preserve valid inputs and reject invalid
-ones at the boundary with a useful error. Check optional output modes too.
+Test a value the public parser accepts but the output format forbids.
+For example, float parsers may accept NaN and infinity. Strict JSON cannot.
+Exercise optional output modes through the public entry point and verify
+the result with a strict consumer. Preserve valid inputs. Reject invalid
+options with a useful error before expensive work starts. Validate derived
+values before committing each unit of output.
 Test atomicity where required and preserve valid streaming prefixes.
 A producer reading its own output can hide a compatibility break. If a
 consequential gap remains, seek a focused independent review when permitted.
