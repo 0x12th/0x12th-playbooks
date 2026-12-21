@@ -1,7 +1,8 @@
 ---
 name: product-evolution
 description: >-
-  Decide whether, for whom and how much to invest in a product change,
+  Assess customer change requests and decide whether, for whom and how
+  much to invest in a product change,
   prioritize initiatives, evaluate a pilot or assess product health, adoption
   and retention. Excludes executing agreed work and technical readiness.
 ---

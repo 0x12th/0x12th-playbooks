@@ -3,7 +3,9 @@ name: engineering-delivery
 description: >-
   Diagnose a specific failure, implement or fix agreed behavior, refactor
   locally, test or validate changes, repair CI, or draft commit and MR/PR text.
-  Diagnosis alone stays read-only. Excludes merge assessment and open product,
+  Use for file removal and cleanup. Before deleting, verify recovery of
+  current edits or obtain explicit consent to lose them. Diagnosis stays
+  read-only. Excludes merge assessment and open product,
   system design or deployment readiness decisions.
 ---
 

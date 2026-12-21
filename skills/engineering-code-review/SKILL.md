@@ -51,6 +51,9 @@ Mixed intents:
 - Prepare review comments: use this skill and its comment-style rules; do not replace comments with an MR description.
 - Audit recommendations: use Recommendation Audit only when they concern a concrete code change.
 
+When a requested fix follows review and delivery guidance is incomplete,
+identify the missing guidance in the handoff even if the fix is straightforward.
+
 ## Work Modes
 
 Choose exactly one primary mode:
