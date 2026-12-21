@@ -3,7 +3,7 @@ name: engineering-delivery
 description: >-
   Diagnose a specific failure, implement or fix agreed behavior, refactor
   locally, design or reduce a test suite, validate changes, repair CI,
-  or draft commit and MR/PR text.
+  or draft engineering tickets, commits and MR/PR descriptions.
   Use for file removal and cleanup. Before deleting, verify recovery of
   current edits or obtain explicit loss consent. Forbidding backups does
   not grant consent. Diagnosis stays read-only.
@@ -162,8 +162,12 @@ optional sections.
 For PR descriptions, match the length and layout of recent examples unless
 the user or a binding policy requires otherwise. A guide listing topics is
 a fallback. With terse examples, cover material facts in a compact paragraph
-without headings. For tickets, cite the source requirement by its supplied
-link or tracker key. Never invent a URL. Load
+without headings.
+
+For a ticket, use an outcome title, the supplied requirement link or tracker
+key, and checkable acceptance criteria. Separate what already works from
+open work. Keep reported validation and its limits. Do not invent a URL
+or settle ambiguous requirements by assuming the implementation is correct. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
 
