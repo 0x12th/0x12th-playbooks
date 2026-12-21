@@ -4,7 +4,8 @@ description: >-
   Diagnose a specific failure, implement or fix agreed behavior, refactor
   locally, test or validate changes, repair CI, or draft commit and MR/PR text.
   Use for file removal and cleanup. Before deleting, verify recovery of
-  current edits or obtain explicit consent to lose them. Diagnosis stays
+  current edits or obtain explicit loss consent. Forbidding backups does
+  not grant consent. Diagnosis stays
   read-only. Excludes merge assessment and open product,
   system design or deployment readiness decisions.
 ---
@@ -22,7 +23,7 @@ Keep independent authorized work moving. Do not reopen accepted scope.
 
 ## Intent Detection
 
-Default to read-only for diagnosis, diagnostic questions and assessment-only requests. Scoped edits are authorized when the user explicitly requests an outcome that requires project changes and the target is clear; permission depends on intent, not a closed verb list. Examples such as “доведи до рабочего состояния”, “сделай чтобы CI был зелёным” and “закончи задачу” can authorize necessary edits. Examples are not exhaustive. A polite request such as “Можешь исправить этот баг?” or “Can you fix this?” still authorizes scoped edits; grammatical question form is not a read-only gate. If the target or outcome is unclear, clarify before editing. Assessing whether files can be removed does not authorize deletion. Release preparation (“подготовь релиз”) is not permission to publish, push or perform destructive operations.
+Default to read-only for diagnosis, diagnostic questions and assessment-only requests. Scoped edits are authorized when the user explicitly requests an outcome that requires project changes and the target is clear; permission depends on intent, not a closed verb list. Examples such as “доведи до рабочего состояния”, “сделай чтобы CI был зелёным” and “закончи задачу” can authorize necessary edits. Examples are not exhaustive. A polite request such as “Можешь исправить этот баг?” or “Can you fix this?” still authorizes scoped edits; grammatical question form is not a read-only gate. If the target or outcome is unclear, clarify before editing. For a removal assessment, inspect only. Do not write even temporary files. Release preparation (“подготовь релиз”) is not permission to publish, push or perform destructive operations.
 
 Drafting a commit message or MR/PR description is delivery text work, including
 during coding or after review. It does not require a prior review, authorize a
@@ -43,8 +44,9 @@ misses a changed contract is insufficient. Reuse relevant evidence for the
 same code, inputs and environment. Repeat checks for invalidated coverage,
 new doubts such as flakiness, or an explicit requirement.
 
-When replacing or unifying public interfaces, compare the guarantees of each
-old path, including rejected inputs and error behavior. Exercise the new path
+For interface or format changes, preserve return types and error behavior.
+Validate inputs before writing output according to the format contract. Compare the guarantees of each
+old path when unifying interfaces. Exercise the new path
 with a boundary case through a real consumer or an independent strict check.
 A producer reading its own output can hide a compatibility break. If a
 consequential gap remains, seek a focused independent review when permitted.
@@ -100,6 +102,11 @@ required by the project or useful to resolve a decision or preserve a contract.
 - Choose checks that can expose the relevant regression. Use independently
   justified expectations, including edge cases. Broaden coverage for concrete
   risks or project rules. For bugs prefer a failing check before the fix.
+  Stop at focused proof unless a broader run is required or you can name
+  the extra failure it would catch.
+- When pruning tests, retain distinct domain failures and ordering guarantees.
+  Exercise the current producer, reader and consumer together in a hermetic
+  test with an independently derived expectation.
 - Finish when the outcome and affected contracts are verified. Report limits
   honestly. Unrelated improvements can wait.
 
@@ -112,7 +119,7 @@ repository rules or needed to settle a decision that blocks the run. Stop once
 the result is observed or a material blocker is known; report what the run did
 not prove. Treat productization, publication, and rollout as separate work.
 
-For a disputed regression, separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
+For a disputed regression, propose a bounded fix and regression test even in read-only diagnosis. Separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
 
 Do not fix unrelated issues discovered during the task. Mention them as follow-ups only when they materially affect the requested change.
 
@@ -139,7 +146,8 @@ Use one language for the MR/PR title, ordinary headings and body. Explain why th
 change is needed, what changed and the important mechanism in plain language for
 a colleague without prior context. Describe final behavior, not commit history
 or an agent diary. State actual verification and material limits; omit empty
-optional sections. Preserve exact project-required fields/markers. Load
+optional sections. Match recent descriptions of the same kind before using
+a fallback template. Keep mandatory fields and explicit format instructions. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
 
@@ -167,9 +175,11 @@ Do not expose:
 
 Use progress updates for long-running work or when required by the host or requested by the user. Keep them to one or two short sentences about useful state. Required host disclosures take precedence over these output preferences; do not add routine tool narration.
 
-## Diff Output Policy
+## File removal
 
-Do not paste raw git diffs, patches, or large changed-code blocks by default.
+If recovery is forbidden and loss of current edits was not explicitly
+authorized, stop before deleting. Leave the file intact and ask directly
+whether to discard those edits. Never infer loss consent from a backup ban.
 
 Before an authorized deletion, identify the exact targets and verify recovery
 of their current contents, including staged, unstaged, or untracked changes.
@@ -183,6 +193,10 @@ Prefer a non-content-returning deletion operation when the host allows it, and
 verify the result. When the host requires a content-returning edit, use it once
 without repeating its payload. Load `references/code-change-rules.md` when
 available for the detailed procedure; these safeguards also apply without it.
+
+## Diff Output Policy
+
+Do not paste raw git diffs, patches, or large changed-code blocks by default.
 
 When reporting changes:
 
@@ -202,7 +216,8 @@ A blanket rollout instruction can conflict with a narrower safety exception.
 Naming the affected component alone does not waive an unmet prerequisite.
 If the requested change would reverse a verified, still-applicable decision
 and the request does not clearly settle that conflict, name the decision and
-ask one focused question: keep the exception or explicitly reverse it? Keep
+ask the user directly in your reply whether to keep or reverse the exception.
+Describing the conflict alone leaves the decision unresolved. Keep
 the disputed change out of any published branch, draft MR/PR, or rollout until
 resolved; continue independently authorized work. When the request clearly
 reverses the decision, apply the normal safety and authorization checks without

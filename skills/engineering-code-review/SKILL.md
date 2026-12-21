@@ -1,11 +1,12 @@
 ---
 name: engineering-code-review
 description: >-
-  Review selected code or a concrete change for correctness and merge safety.
+  Use for a clear request to assess code correctness or merge safety.
+  If a PR is only context and the decision is unclear, ask before loading.
   Includes risks introduced by a diff (including architectural effects),
   patches, commits, branches, PRs/MRs, re-review, feedback audits, comments
   and reporting an existing review. Read-only. Migration readiness belongs
-  to system design. Clarify the goal of an ambiguous comparison first.
+  to system design.
 ---
 
 # Engineering Code Review
@@ -248,9 +249,14 @@ Use provider CI first only when it belongs to the pinned snapshot and is not sta
 
 Distinguish `verified by local validation`, `covered by provider CI`, `inferred from code`, and `not verified`. Do not call a failing check a regression until attribution is established. A missing check is a finding only when tied to a concrete risk; otherwise it is a validation gap.
 
-Analyze current code before comparing existing discussions. Do not duplicate a verified open finding, inherit an external claim without evidence, or trust resolved/outdated threads without checking the pinned revision.
+Trace each retry effect against its own guarantee. Fix only the violated
+guarantee, preserving permitted writes. When parallel implementations of
+one policy require synchronized edits, suggest reusing the canonical one
+as non-blocking cleanup unless the contract requires delegation.
 
-For large changes, inventory files and prioritize public contracts, auth/security, data/schema/migrations, concurrency, dependencies/config/CI, and failure paths. Use a coverage ledger with `reviewed`, `limited`, `generated/derived`, `skipped`, and `blocked`. Subagents are optional, read-only, share the same snapshot, and must be reconciled by one aggregator.
+Analyze current code before comparing existing discussions. Reference an open blocker by thread in the verdict, outside the list and count of new findings. Do not duplicate a verified open finding, inherit an external claim without evidence, or trust resolved/outdated threads without checking the pinned revision.
+
+For large changes, inventory files and prioritize public contracts, auth/security, data/schema/migrations, concurrency, dependencies/config/CI, and failure paths. Report all coverage counts, including zeros, for `reviewed`, `limited`, `generated/derived`, `skipped`, and `blocked`. Subagents are optional, read-only, share the same snapshot, and must be reconciled by one aggregator.
 
 ## Finding Model
 

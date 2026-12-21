@@ -95,7 +95,8 @@ unavailable and apply this core. Keep the limits visible in the decision.
    tests, operational signals or explicit constraints. Never invent traffic, scale,
    incidents, ownership or business requirements. Optional already-available memory
    is supplemental and unverified until corroborated; it cannot expand scope.
-   For each material unknown, name the smallest check that would resolve it.
+   Pair each unverified runtime control with its smallest check of effective
+   configuration or live evidence. Missing docs do not establish missing controls.
    Missing local configuration alone cannot establish absent runtime controls.
 4. **Compare current state, minimal local improvement and proposed change once.**
    Verify material current pain and expected benefit. Count implementation,
@@ -105,7 +106,8 @@ unavailable and apply this core. Keep the limits visible in the decision.
    evidence that benefit exceeds total cost; do not design for imagined futures.
 5. **Make recommendations testable.** Connect each significant finding to behavior,
    contracts/data, ownership, reliability, delivery impact or real cost. Keep
-   severity, practical priority and confidence distinct. Name the metric, contract
+   severity, practical priority and confidence distinct. Rank work by impact,
+   urgency, cost to verify and total cost to change. Say what would reorder it. Name the metric, contract
    check, test, rehearsal or decision that would prove or disprove a recommendation.
 6. **Assign a technical disposition** to each significant recommendation:
    **Required before implementation**, **Next safe step**, **Defer pending evidence**,
@@ -128,7 +130,7 @@ evidence and limitations, not hidden reasoning, traversal logs or routing narrat
 State confidence and a technical disposition for every significant recommendation.
 Use only useful sections: scope, evidence-backed ranked findings with impact and
 minimal action, next safe steps and missing evidence.
-Do not fill a finding quota or add empty sections. Full Review includes the current
+Omit empty sections and roadmaps that merely repeat a decision. Full Review includes the current
 architecture model (responsibilities, dependencies, runtime/deployment and critical
 flows). Technical Evolution adds constraints, options and a short next-step plan
 with validation, recovery and cleanup when sequencing matters.
@@ -140,8 +142,8 @@ structure or transitions. Keep them focused.
 
 Use the core alone when sufficient. Consult the relevant reference for a
 specific question, including review rules for gaps in Full or Readiness coverage. Raw-file installs retain the safeguards above: if a
-required resource is absent, disclose the missing guidance and limit the answer
-rather than invent it or install anything.
+partial installation is evident, state which guidance is unavailable in the
+answer and limit affected claims. Do not probe for unrelated files or install anything.
 
 | Need | Direct resource |
 |---|---|

@@ -32,6 +32,9 @@ Use the lowest-risk action that can satisfy the request.
 
 ## Authorized File Deletion
 
+A ban on recovery does not authorize loss. If both recovery and explicit
+loss consent are absent, stop and ask before deleting.
+
 Before deletion, resolve exact authorized targets and inspect existence,
 metadata, and version-control status without exposing file contents. A tracked
 path is not a recovery guarantee: Git may retain an older version, not current
