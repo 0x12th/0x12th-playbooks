@@ -12,9 +12,10 @@ description: >-
 Decide how the system should evolve safely, reducing maintenance, operational,
 migration and cognitive cost. This skill reviews and advises; it does not edit code.
 
-When a known migration constraint already rules out a safe rollout, give the
-disposition and the recovery and validation prerequisites before requesting
-more evidence. Distinguish readiness from review of an implementation.
+If a migration cannot recover from partial failure, block implementation.
+Require a viable rollback or safe mitigation design before work starts.
+Specify how to validate it before rollout. Give this decision even when
+implementation details are missing.
 
 ## Boundaries and Intent
 

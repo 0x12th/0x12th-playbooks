@@ -2,6 +2,9 @@
 
 Use migration review mode for service extraction, service consolidation, framework replacement, database migration, runtime migration, sync-to-async changes, event-driven migration, and large staged refactors.
 
+Separate two decisions. Before implementation, require a recovery design
+covering partial failure. Before rollout, require evidence that it works.
+
 Prefer evolutionary architecture over target-first architecture:
 
 ```text
