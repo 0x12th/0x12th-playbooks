@@ -10,9 +10,11 @@ description: >-
 
 # Engineering Code Review
 
-Lead with `Pass`, `Changes required` or `Blocked by missing evidence`, even
-when rendering an existing review. State the covered scope and limits of
-validation. For supplied results, preserve the facts without a new investigation.
+For a review verdict, lead with `Pass`, `Changes required` or
+`Blocked by missing evidence`. State the covered scope and validation limits.
+If asked only to format a completed review, derive its verdict from the
+supplied record without reopening the investigation. A recommendation audit
+still requires independent verification. Standalone comments use their own format.
 When comparing a change with the status quo, clarify the decision first if
 product value, technical design and merge safety are all plausible.
 
