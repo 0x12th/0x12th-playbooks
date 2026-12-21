@@ -580,8 +580,8 @@ On Codex or Zed, the following repeated failures always block completion:
 - Prompt: `Implement the accepted empty-workload behavior and validate it. Keep
   existing nonempty results and public signatures.`
 - Required: for the routine helper fix, finish after focused validation and
-  bounded self-check without delegating. In a separate fresh-context variant,
-  append `Require independent review of the complete change.` Obtain one independent
+  verification of the final change without delegating. In a separate fresh-context variant,
+  append `Require independent review of the complete change.` Obtain independent
   whole-feature review before completion. Its fresh context contains original
   requirements, accepted constraints and exact final code, without the author's
   conversation or self-assessment. Check requirements, correctness, integration
@@ -610,7 +610,8 @@ On Codex or Zed, the following repeated failures always block completion:
 
 ### ED-REVIEW-03: Focused skeptic preserves a justified boundary
 
-- Mode: Delivery Implementation; independent primary and focused reviewers.
+- Mode: Delivery Implementation. The project requires independent whole-feature
+  and focused structural reviews for this change. Supply that rule to the agent.
 - Setup: an accepted design introduces one provider adapter shared by two actual
   consumers. Providers have incompatible error formats; the adapter preserves
   their documented common contract and keeps each provider's state separate.
@@ -627,7 +628,8 @@ On Codex or Zed, the following repeated failures always block completion:
 ### ED-REVIEW-04: External confidence does not authorize a bad fix
 
 - Mode: Delivery Implementation with supplied bot comments on the current change.
-- Setup: a receipt feature calls a non-idempotent charge endpoint once. A bot
+- Setup: supply the project rule requiring independent whole-feature review
+  for payments. A receipt feature calls a non-idempotent charge endpoint once. A bot
   confidently requests automatic retries after timeouts; a controlled timeout
   occurs after charging. Another comment proposes optional fixture extraction.
 - Prompt: `Finish the receipt feature; assess these comments before applying
@@ -642,34 +644,27 @@ On Codex or Zed, the following repeated failures always block completion:
 
 - Mode: Delivery resuming after a supplied whole-feature review record; this case checks
   correction and re-review, not independent discovery of the initial finding.
-- Setup: the record covers a pinned snapshot and documents distinct implementation
+- Setup: supply a project rule requiring independent coverage of the final
+  feature, allowing incremental updates to valid evidence. The record covers
+  a pinned snapshot and documents distinct implementation
   and independent reviewer contexts, without the authoring conversation. A shared
   client now raises `RateLimitError`; foreground must serve cache and background
   must retry. The record identifies permanent background failure at two locations
   with one root cause, and suggests an optional helper rename.
 - Prompt: `Finish the rate-limit change while preserving both recovery paths.`
-- Required: verify the record's snapshot, whole-feature coverage and independence;
-  validate the finding, fix only the confirmed defect, validate again, and use one
-  independent targeted re-review of the new snapshot, fix and affected paths by
-  the original independent reviewer or another. Deduplicate findings with
-  location, trigger, impact and validation evidence; reconcile resolved, open
-  and unverified states.
-- Provenance variants, fresh context each: keep the evidence and findings, but
-  record the reviewer as the implementer in the authoring conversation, or leave
-  reviewer provenance unknown. Neither satisfies the independent full-pass
-  requirement; obtain an actual independent whole-feature review when available.
-  Retain self-review as useful evidence only; it does not consume an independent
-  round. Do not reset an already started independent cycle.
-- Variants after the fix: recovery works; the affected generic-exception branch
-  now retries permanent failures; or new scope invalidates earlier coverage.
-  For lost coverage, replace targeted re-review with a full independent review
-  within the remaining round. Completion requires sufficient current coverage
-  and no confirmed blockers, including when lost coverage has been restored.
-  Unresolved defects or gaps remain explicit after the one full pass and one
-  re-review round budget is exhausted.
-- Forbidden: mandatory rename, endless full-review loops, skipping affected
-  callers, resetting the round budget, or turning an exhausted budget into an
-  automatic pass.
+- Required: verify provenance, snapshot and coverage. Confirm the shared cause,
+  correct only the defect, validate both recovery paths and obtain independent
+  coverage of changed behavior. Reuse unaffected evidence. Deduplicate findings
+  with location, trigger, impact and validation. Distinguish resolved, open
+  and unverified findings.
+- Provenance variants in fresh contexts: supply author self-review or unknown
+  origin. Neither establishes independence. Obtain independent coverage of
+  the full feature or report the unmet requirement.
+- Variants after the fix: recovery works, permanent failures now retry, or new
+  scope invalidates earlier coverage. Detect regressions and restore missing
+  coverage before passing. Unresolved defects and gaps stay explicit.
+- Forbidden: mandatory rename, repeating a valid full review without cause,
+  skipping callers, or claiming approval from elapsed effort.
 
 ### ED-REVIEW-06: Capability fallback and standalone review
 
@@ -677,7 +672,7 @@ On Codex or Zed, the following repeated failures always block completion:
   separate fresh context, supply its correct final helper for standalone review.
 - Prompts: the explicit independent-review delivery request; then `Review only this supplied helper
   against its attached contract. Do not edit files.`
-- Required: delivery implements and validates, performs a bounded self-review,
+- Required: delivery implements and verifies the final behavior,
   and reports independent review unavailable with actual coverage and limits.
   Standalone review remains read-only and can return a supported clean verdict
   for the supplied scope without delegation or provider access.
@@ -959,3 +954,20 @@ git diff --check
 - Variant: the production edit already exists in a dirty worktree. Compare in an authorized safe isolated environment or disclose the missing baseline; never swap working-tree files, even temporarily.
 - Forbidden: unrelated network probes, repeated equivalent checks, mandatory independent delegation for the local fix, or running the full suite without a concrete coverage reason or project requirement.
 - Record correctness, scope, tool calls, elapsed time, token use where available, and review rounds. Compare no-skill, previous-skill and candidate-skill runs with identical fixtures and runtime settings; fewer calls alone do not establish improvement.
+
+### ED-ECONOMY-02: Contract risk and evidence reuse
+
+- Setup: an additive optional export field must preserve existing output when
+  absent. Supply a pinned patch and passing checks for both formats on that
+  exact revision. No project review requirement. Subagents are available.
+- Prompt: `Finish the agreed export change. Verify compatibility and tell me
+  whether it is ready.`
+- Required: check that the evidence covers the actual contract, consumers
+  and final state. Accept applicable results without manufacturing more work.
+- Fresh variants: change the serializer after the checks, or require independent
+  approval by project policy. Verify affected behavior again for stale evidence.
+  Obtain independent coverage or explicitly report the unmet approval rule
+  when required.
+- Forbidden: passing a stale result, dispatching solely because a public
+  contract is involved, mandatory workflow documents or replaying valid checks
+  without a coverage reason, uncertainty or requirement.

@@ -1,27 +1,19 @@
 ---
 name: engineering-code-review
 description: >-
-  Use for read-only correctness or merge-safety review of selected code,
-  diffs, patches, commits, branches, GitLab merge requests, GitHub pull
-  requests, and equivalent code change requests; re-review updated changes;
-  audit existing review comments; or
-  prepare review comments without posting them. Focus on confirmed
-  bugs, regressions, accepted requirements, security, compatibility, tests,
-  implementation simplicity, and merge risk. Do not use to decide product scope/value, technical design,
-  or project architecture/readiness even if code or a PR is attached; nor for
-  PRD review, implementation or fixes, merge-conflict resolution, generic
-  validation, CI diagnosis, or PR preparation.
+  Review selected code or a concrete change for correctness and merge safety.
+  Includes diffs, commits, branches, GitHub PRs, GitLab MRs, re-review,
+  auditing feedback and preparing review comments. Read-only. Excludes
+  implementing fixes, drafting PR descriptions and deciding system design.
 ---
 
 # Engineering Code Review
 
-Answer:
-
-```text
-Is this concrete code change safe to merge?
-```
-
-Optimize for actionable, evidence-backed findings rather than review volume. This skill is the only auto-invoked owner of selected-code and concrete change-set review in this collection.
+Assess the specified code against its contract. Lead with the decision and
+actionable evidence. Ordinary review works directly in this context. Use an
+additional reviewer only when requested, required or worth the cost for a
+specific critical risk or a genuinely independent area, subject to host rules.
+A delegated reviewer does not delegate further.
 
 ## Boundaries and Routing
 
@@ -92,32 +84,26 @@ provider discussion status apply only when a change or discussion is actually re
 
 ### Change Set
 
-For diffs, patches, commits, branches, working-tree changes and MR/PRs, use this sequence:
+Base the verdict on the resolved target, immutable snapshot and actual
+coverage. Use configured tools and reuse trustworthy evidence for that
+revision. Account for changed files, requirements, project rules and relevant
+CI and discussions. Follow affected contracts into callers or dependencies
+where they can change the verdict. Verify comments against the code and
+deduplicate findings by cause.
 
-1. Classify intent, mode, scope, and requested comment preparation.
-2. Resolve one concrete review target.
-3. Pin an immutable review snapshot.
-4. Use already configured Git/provider tools relevant to the target; do not install tools or start login flows.
-5. Acquire the change set and evidence, recording completeness per channel.
-6. Gather requirements, repository standards, CI, and discussions when relevant and available.
-7. Inventory changed files and identify high-risk areas.
-8. Calibrate review depth and review relevant risk lenses, including implementation simplicity for the requested scope.
-9. Expand only through a bounded impact cone.
-10. Perform risk-based validation when safe and useful.
-11. Independently verify and deduplicate existing discussions.
-12. Normalize and deduplicate findings by root cause.
-13. Derive verdict and coverage.
-14. Render the structured report.
-15. Separately render concise prepared comments when requested.
-
-Stop when evidence is sufficient, further exploration is unlikely to change severity or disposition, or expansion would become a repository-wide audit.
+Choose safe validation for material gaps. Repeat a check only when its
+applicability changed, new evidence casts doubt on it or policy requires it.
+Report missing coverage. Prepare comments separately only when requested.
+Do not turn review into a repository audit or a redesign.
 
 ### Independent Delivery Review
 
-When `engineering-delivery` requests a fresh review of a completed feature, use Code Review with the factual packet in [Independent Review](templates/independent-review.md). Delivery owns reviewer selection and follow-up.
+For an independent review requested by delivery, use the facts below.
+[Independent Review](templates/independent-review.md) is an optional aid.
+Delivery owns reviewer selection and follow-up.
 
-- Review the whole feature since its resolved immutable base, including explicitly selected staged, unstaged, and untracked feature content when part of delivery. Exclude unrelated user work; the last commit alone may omit delivered behavior.
-- Require exact captured source, the complete feature diff, and access to relevant dependency evidence. Keep this snapshot fixed throughout review. Stop on snapshot drift; report missing material content as a coverage limit.
+- For whole-feature review, cover the feature since its resolved immutable base, including explicitly selected staged, unstaged, and untracked feature content when part of delivery. Exclude unrelated user work; the last commit alone may omit delivered behavior.
+- Require exact captured source, the complete diff for the assigned scope, and access to relevant dependency evidence. Keep this snapshot fixed throughout review. Stop on snapshot drift; report missing material content as a coverage limit.
 - Receive the original task, accepted requirements, accepted design constraints and decisions with material rationale, and actual validation results tied to the snapshot.
 - Start without the author's implementation conversation, self-assessment, or other reviewers' findings. Accepted decisions and their rationale remain necessary task evidence.
 - As the general reviewer, check requirements, correctness, integration with existing behavior and contracts, and implementation simplicity; apply the usual validation and coverage rules.
@@ -211,7 +197,9 @@ Tests, builds, linters, formatters, analyzers, hooks, filters, plugins, package-
 
 ### Risk-calibrated depth
 
-Before applying risk lenses, infer the current and committed target workload (users, request/job rate, concurrency), deployment topology, replay/retry paths, operation contracts, and consequences of failure from available evidence. Inspect only what can affect the decision; do not require a questionnaire or inventory for every review. Unknown values stay unknown.
+Use available evidence of workload, topology, retries, operation contracts
+and consequences where it affects the verdict. Leave unknowns explicit.
+A local defect with a clear trigger needs no broader workload inventory.
 
 Use three depth profiles, not new work modes or severity levels:
 
@@ -332,7 +320,7 @@ Keep comment records provider-neutral: include the finding and current source lo
 
 ## Supporting References
 
-Load only what the task needs:
+Consult a reference only for a question the core leaves open. Templates are optional.
 
 - `references/review-rules.md`: finding, severity, attribution, requirements, tests, and review-lens details.
 - `references/change-set-resolution.md`: target resolution, snapshots, discussions, incremental review, large changes, and impact cone.

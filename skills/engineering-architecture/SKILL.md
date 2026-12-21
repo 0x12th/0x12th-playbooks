@@ -1,13 +1,10 @@
 ---
 name: engineering-architecture
 description: >-
-  Use when making architecture or technical readiness decisions: system design,
-  service/domain boundaries, ownership, migration strategy, architecture debt,
-  reliability, observability, deployment architecture, production/deployment/release
-  readiness, runtime resources, VPS/server fit, capacity/scaling, current/target
-  architecture, system evolution, tradeoffs, design challenge, or repository-wide
-  project review. Do not use for product scope, MVP/customer/pilot decisions,
-  implementation, bugs, tests, CI, PR/diff review, or refactoring.
+  Evaluate system design, ownership, architecture quality, migration strategy,
+  technical evolution, capacity, server fit or deployment readiness. Includes
+  general project assessment. Excludes concrete code correctness reviews,
+  debugging, implementation and product prioritization.
 ---
 
 # Engineering Architecture
@@ -32,11 +29,15 @@ only; a recommendation is not permission to implement it.
 
 ## Mode Selection
 
-Choose one mode and one perspective unless multiple outputs are requested.
+Choose the scope that answers the requested decision. Reuse verified evidence
+and accepted constraints. Scale investigation to uncertainty, impact and
+reversibility. A mode describes coverage, not a workflow or document to produce.
+Where permitted, consider delegation only when independent scrutiny of a
+critical choice or parallel study of large areas justifies coordination cost.
 
-| Mode | Trigger and scope | Result / default reference |
+| Mode | Trigger and scope | Result / optional detail |
 |---|---|---|
-| **Quick Scan** | Bare “Review this project”, “Look at this project”, “What would you improve?”, fast assessment or second opinion | Up to 3–5 supported high-impact findings; no required roadmap; core only |
+| **Quick Scan** | Bare “Review this project”, “Look at this project”, “What would you improve?”, fast assessment or second opinion | Supported high-impact findings, no required roadmap, core only |
 | **Focused Review** | Explicitly bounded subsystem, service, module, path, migration or proposal | Local model if useful, ranked findings and next steps; `references/review-rules.md` when non-trivial |
 | **Full Review** | Explicit full assessment, broad current-architecture model, or repository-wide Technical Evolution | Repository architecture model, ranked findings, coverage/uncertainty and next steps; `references/review-rules.md` |
 | **Design Challenge** | Pressure-test a concrete proposal and its premises | Decide whether it should exist; `references/design-challenge.md` when needed |
@@ -121,16 +122,15 @@ minimal action, next safe steps and missing evidence.
 Do not fill a finding quota or add empty sections. Full Review includes the current
 architecture model (responsibilities, dependencies, runtime/deployment and critical
 flows). Technical Evolution adds constraints, options and a short next-step plan
-with validation, recovery and cleanup; use 2–4 steps when sequencing is requested.
+with validation, recovery and cleanup when sequencing matters.
 Readiness separates blockers from temporarily acceptable risks and identifies the
 smallest safe deploy/update/operate step. Diagrams are useful only when clarifying
-structure or transitions; keep them small and at most two.
+structure or transitions. Keep them focused.
 
 ## Direct Supporting Resources
 
-Start with this core; load mode references from the table only as needed (Full and
-Readiness load review rules). These resources extend the core with detail, not a
-second competing policy. Raw-file installs retain the safeguards above: if a
+Use the core alone when sufficient. Consult the relevant reference for a
+specific question, including review rules for gaps in Full or Readiness coverage. Raw-file installs retain the safeguards above: if a
 required resource is absent, disclose the missing guidance and limit the answer
 rather than invent it or install anything.
 

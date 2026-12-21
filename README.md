@@ -109,7 +109,7 @@ git clone --branch v0.21.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.
 
 ### Install Selected Skills
 
-The review ownership split requires `engineering-code-review` and `engineering-delivery` from the same revision. The historical manual commands below are not transactional; inspect targets for symlinks, back up both folders, stop readers, and restore both if either command fails. Prefer the current full-bundle installer for automatic rollback.
+Each skill can handle its own decision. When combining `engineering-code-review` and `engineering-delivery`, keep them on the same revision. The historical manual commands below are not transactional; inspect targets for symlinks, back up both folders, stop readers, and restore both if either command fails. Prefer the current full-bundle installer for automatic rollback.
 
 ```bash
 git clone --branch v0.21.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
@@ -253,14 +253,10 @@ Write tests for the selected code.
 
 ## Feature Completion Review
 
-Delivery performs a bounded self-check after validation. High-risk changes,
-explicit review requirements or concrete concerns needing independent judgment
-trigger fresh-context review of the complete feature. Routine changes do not
-require delegation. The existing review skill checks requirements, correctness,
-integration and simplicity. A second reviewer is conditional on a named
-structural question; findings are verified before fixes and followed by one
-bounded re-review. Without fresh-context capability, the result explicitly
-reports self-review and the missing independent check.
+Verify the requested outcome, affected contracts and regressions. Reuse
+applicable evidence. Independent review is required when the user or project
+requires it. Otherwise seek it when fresh judgment on a specific risk is worth
+the cost. Routine delivery has no automatic handoff or repeat review.
 
 See [Review Workflow](docs/review-workflow.md) for adoption, learning from missed
 findings, optional Kodus configuration and the source approaches.

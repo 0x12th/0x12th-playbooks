@@ -22,11 +22,11 @@ Fill applicable fields with factual evidence and accessible source references.
 - Delivered snapshot identifier, including full head OID when applicable:
 - Captured selection and contents of staged, unstaged, and untracked feature changes:
 - Excluded unrelated local work:
-- Immutable source location and complete feature diff from the resolved base:
+- Immutable source location and complete diff for the assigned scope from the resolved base:
 - Relevant dependency source paths, versions, and permitted read access:
 - Snapshot protection or captured-content identifiers proving the reviewed state:
 
-Include the whole feature, not only the latest commit or the last edited files.
+For whole-feature review include all relevant changes since the base. For a focused question include the decision and its affected dependencies.
 Keep source and dependency evidence fixed while the reviewer works. Report
 missing material content as a coverage limit. If selected contents change, stop
 until a complete snapshot is pinned again.

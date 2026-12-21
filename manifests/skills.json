@@ -119,7 +119,7 @@
         "Use when the primary question is whether, why, when, for whom, or in what MVP scope to invest, or explicitly asks about current product health, maturity, adoption, retention, or customer value.",
         "Use for obvious product prompts such as should we build this, is this worth doing, what should come first, MVP, roadmap priority, customer request, and feature scope.",
         "Keep generic repository review and technical readiness with engineering-architecture, and concrete implementation review with engineering-code-review.",
-        "After the product decision, hand technical design/readiness to engineering-architecture, concrete change review to engineering-code-review, and implementation to engineering-delivery."
+        "Keep accepted product scope fixed. Further work needs a distinct request or unresolved decision."
       ]
     },
     {
@@ -289,7 +289,7 @@
         "Explicit user intent for an outcome requiring project changes authorizes scoped edits when the target is clear, including доведи до рабочего состояния, сделай чтобы CI был зелёным and закончи задачу. Diagnostic questions and assessment-only requests stay read-only; release preparation does not authorize publication, push or destructive operations.",
         "For runtime failures, follow the traceback before repository exploration.",
         "Use engineering-code-review for read-only review of selected code and concrete change sets.",
-        "After feature or behavior-changing implementation, coordinate independent completion review, verified in-scope fixes and one bounded re-review; explicitly report unavailable independence.",
+        "Verify the outcome and affected contracts. Use independent review if required or worth its cost for a specific risk. Report unmet requirements and reuse applicable coverage.",
         "For review-and-fix requests, finish read-only evidence/findings first, then apply delivery rules in a bounded authorized implementation phase; no runtime switch/handoff API is required.",
         "If product or architecture decisions are required, state the missing decision before delivery continues."
       ]

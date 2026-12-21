@@ -8,8 +8,8 @@ routing matrix. The skill's entry-point triggers work without this reference.
 - Explicit product health, maturity, adoption, retention or customer value belongs
   here. Repository artifacts alone cannot establish usage, revenue or customer
   validation; state unknowns and make recommendations conditional.
-- A customer change request remains product work unless the requested decision is
-  assessment of a concrete implementation. An attached patch alone does not change
+- Assessing the value of a customer request is product work. Acting on an
+  approved request belongs to delivery. An attached patch alone does not change
   a product investment question into code review.
 - Generic project/repository technical review belongs to architecture, not product
   assessment; architecture selects its own mode.

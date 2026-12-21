@@ -116,7 +116,7 @@ git clone --branch v0.21.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.
 
 ## Install Selected Skills
 
-The review ownership split requires `engineering-code-review` and `engineering-delivery` from the same revision. The following historical manual commands install the pinned pair, but are **not transactional**: inspect destinations for symlinks, back up the old pair, stop readers, and restore both if either command fails. Prefer the current full-bundle installer for automatic preflight and rollback.
+Each skill can handle its own decision. When combining `engineering-code-review` and `engineering-delivery`, keep them on the same revision. The following historical manual commands install the pinned pair, but are **not transactional**: inspect destinations for symlinks, back up the old pair, stop readers, and restore both if either command fails. Prefer the current full-bundle installer for automatic preflight and rollback.
 
 ```bash
 git clone --branch v0.21.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
