@@ -54,13 +54,16 @@ project lists both commands.
 
 For interface or format changes, trace each old path from input to consumer.
 Preserve caller-visible return types and error behavior across wrappers.
-Test a value the public parser accepts but the output format forbids.
+Check for values the parser accepts but the output format forbids.
 For example, float parsers may accept NaN and infinity. Strict JSON cannot.
-Exercise optional output modes through the public entry point and verify
-the result with a strict consumer. Preserve valid inputs. Reject invalid
-options with a useful error before expensive work starts. Validate derived
-values before committing each unit of output.
-Test atomicity where required and preserve valid streaming prefixes.
+Exercise mismatches through the public entry point and a strict consumer.
+Reject invalid options before expensive work. Keep formerly valid inputs
+working in modes unaffected by the constraint.
+Test an upstream failure with optional output enabled. Verify which
+results remain available. A failure in diagnostics must not discard an
+otherwise valid result the caller was promised. Report the failure and
+validate each output before committing it. Respect atomic groups and
+preserve valid streaming prefixes.
 A producer reading its own output can hide a compatibility break. If a
 consequential gap remains, seek a focused independent review when permitted.
 
