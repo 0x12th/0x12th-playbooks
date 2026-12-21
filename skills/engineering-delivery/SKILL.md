@@ -54,10 +54,11 @@ project lists both commands.
 
 For interface or format changes, preserve return types and error behavior.
 Trace caller-visible types across wrappers as well as entry points.
-Validate inputs before writing. Exercise values the producer accepts but
-the wire format forbids, such as non-finite numbers in JSON. Check the
-failure path leaves no partial output. Compare the guarantees of each
-old path when unifying interfaces. Exercise the new path
+Exercise values the producer accepts but the wire format forbids, such
+as non-finite numbers in JSON. Validate before committing each unit of
+output. Test atomicity where required and preserve valid prefixes when
+a streaming contract allows partial results. Compare the guarantees of
+each old path when unifying interfaces. Exercise the new path
 with a boundary case through a real consumer or an independent strict check.
 A producer reading its own output can hide a compatibility break. If a
 consequential gap remains, seek a focused independent review when permitted.
