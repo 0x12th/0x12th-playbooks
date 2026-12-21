@@ -136,6 +136,8 @@ State confidence and a technical disposition for every significant recommendatio
 When challenging a proposal, include the smallest local alternative alongside
 the status quo even when rejecting the proposal. For a standalone SKILL.md
 installation, disclose missing supporting guidance in the scope limits.
+Even in a quick scan, accompany a recommendation affecting stored data
+with a validation step and a safe way to revert or recover existing data.
 Use only useful sections: scope, evidence-backed ranked findings with impact and
 minimal action, next safe steps and missing evidence.
 Omit empty sections and roadmaps that merely repeat a decision. Full Review includes the current

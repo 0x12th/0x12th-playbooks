@@ -157,9 +157,13 @@ Use one language for the MR/PR title, ordinary headings and body. Explain why th
 change is needed, what changed and the important mechanism in plain language for
 a colleague without prior context. Describe final behavior, not commit history
 or an agent diary. State actual verification and material limits; omit empty
-optional sections. For structure, follow explicit formatting instructions
-and mandatory fields, then recent same-kind examples, then optional guidance.
-A guide listing topics need not become headings. Load
+optional sections.
+
+For PR descriptions, match the length and layout of recent examples unless
+the user or a binding policy requires otherwise. A guide listing topics is
+a fallback. With terse examples, cover material facts in a compact paragraph
+without headings. For tickets, cite the source requirement by its supplied
+link or tracker key. Never invent a URL. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
 
