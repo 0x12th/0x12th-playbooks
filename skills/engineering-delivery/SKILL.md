@@ -52,14 +52,13 @@ Before running a full suite, identify a concrete gap in the focused check
 or a project mandate. Skip equivalent discovery even if it is cheap or the
 project lists both commands.
 
-For interface or format changes, preserve return types and error behavior.
-Trace caller-visible types across wrappers as well as entry points.
-Exercise values the producer accepts but the wire format forbids, such
-as non-finite numbers in JSON. Validate before committing each unit of
-output. Test atomicity where required and preserve valid prefixes when
-a streaming contract allows partial results. Compare the guarantees of
-each old path when unifying interfaces. Exercise the new path
-with a boundary case through a real consumer or an independent strict check.
+For interface or format changes, trace each old path from input to consumer.
+Preserve caller-visible return types and error behavior across wrappers.
+Test a boundary value through the public entry point and a strict consumer.
+If a downstream format rejects an accepted option, resolve the mismatch
+before expensive work begins. Preserve valid inputs and reject invalid
+ones at the boundary with a useful error. Check optional output modes too.
+Test atomicity where required and preserve valid streaming prefixes.
 A producer reading its own output can hide a compatibility break. If a
 consequential gap remains, seek a focused independent review when permitted.
 
@@ -164,9 +163,10 @@ the user or a binding policy requires otherwise. A guide listing topics is
 a fallback. With terse examples, cover material facts in a compact paragraph
 without headings.
 
-For a ticket, use an outcome title, the supplied requirement link or tracker
-key, and checkable acceptance criteria. Separate what already works from
-open work. Keep reported validation and its limits. Do not invent a URL
+For a ticket, use an outcome title and checkable acceptance criteria.
+Link the supplied requirement directly. If only a tracker key is available,
+cite it and flag the missing link. Separate completed and open work.
+Keep reported validation and its limits. Do not invent a URL
 or settle ambiguous requirements by assuming the implementation is correct. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
