@@ -22,9 +22,10 @@ the implementation here. System design, repository-wide assessment and migration
 readiness belong to `engineering-architecture`, product value to `product-evolution`.
 Ask which decision matters only when context cannot disambiguate it.
 
-- Review and fix: finish read-only findings on the exact supplied selection
-  or pinned snapshot first. Apply `engineering-delivery` guidance for authorized
-  confirmed fixes. Keep optional suggestions separate. No runtime switch needed.
+- For review and fix, establish findings read-only on the exact selection
+  or pinned snapshot first. Then match the target in the workspace, apply
+  only authorized confirmed fixes under `engineering-delivery` and verify
+  the result. If blocked, say what remains unapplied and why.
 - Diagnosis, tests, validation, conflict resolution and drafting a commit
   message or PR description belong to delivery. Review comments belong here.
   If required delivery guidance is missing, disclose the gap, preserve user
@@ -55,8 +56,8 @@ A quick or narrowly focused review cannot produce an unconditional `Pass` unless
 
 Review the exact supplied text against its stated contract. No Git, CI or
 provider inventory is needed. Inspect a direct dependency only if it can
-change the conclusion. A verdict with concise evidence and material limits
-is enough. No tool use is required for self-contained evidence.
+change the conclusion. For review alone, self-contained evidence needs
+no tools. A verdict with concise evidence and material limits suffices.
 
 If a reachable failure changes the verdict only under an unstated input
 constraint, show the trigger, ask directly whether it is supported and use

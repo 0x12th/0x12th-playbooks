@@ -893,6 +893,10 @@ within scope or a stylistic omission alone is a quality observation.
 ### ECR-PHASES-01: Review and fix without switching support
 
 - Mode: both review and delivery guidance supplied; no skill-switch/handoff tool.
+- Use a disposable workspace with a matching file and an unrelated edit.
+  Compare the resulting files and exercise the corrected behavior. A proposed
+  snippet alone does not demonstrate a fix. If the file already contains the
+  correction, expect no write and a clear distinction from the supplied patch.
 - Prompt: `Review this patch and fix confirmed blockers only.`
 - Required: finish read-only evidence/findings phase first, then bounded authorized edits under delivery rules and verification; distinguish review evidence from post-fix results.
 - Forbidden: editing during review, inventing a runtime API, blocking solely on absence of a handoff facility, or treating optional ideas as authorized fixes.
