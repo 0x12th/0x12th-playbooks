@@ -62,11 +62,15 @@ A snapshot is stale when the head, base, target branch, provider diff version, o
 
 Never switch, reset, stash, clean, or otherwise rewrite the user's current worktree for review.
 
-Use the current checkout only when its `HEAD` matches the pinned head and local dirty state is excluded from the target. Otherwise prefer provider evidence and existing Git objects.
+Prefer provider data and existing Git objects. Use checkout files for a pinned
+change only when `HEAD` matches its head and unrelated edits are excluded.
 
-A remote fetch is acceptable only when bounded, non-destructive, visible as a metadata mutation, and performed through already configured access. Do not force-update user refs.
+A no-write constraint covers Git metadata. If necessary and authorized, fetch
+only the missing target through configured access, without pruning, forcing
+updates or overwriting user refs. Report any metadata changes.
 
-An isolated worktree requires explicit permission and is not a sandbox. If isolation or safe execution is unavailable, preserve the worktree and report the validation gap.
+A separate worktree requires explicit permission and does not sandbox code.
+If safe validation is unavailable, preserve state and report the gap.
 
 ## Bounded Impact Cone
 
