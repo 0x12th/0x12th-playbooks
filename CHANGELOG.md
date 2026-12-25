@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented in this file.
 
+## 0.22.1 - 2026-12-25
+
+### Fixed
+
+- Delivery follows user and host disclosure requirements and explains relevant skill and tool use.
+- Delivery and Code Review use untrusted examples only for style. Review verifies provider claims against the pinned change.
+- Code Review prefers existing evidence, respects no-write limits on Git metadata and reports authorized fetch effects.
+
 ## 0.22.0 - 2026-12-25
 
 ### Changed

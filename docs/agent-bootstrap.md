@@ -11,5 +11,5 @@ Use relevant installed 0x12th-playbooks skills by the primary requested decision
 
 Keep accepted decisions and authorization limits. Apply delivery's artifact rules for drafts. Review and fix means read-only findings before scoped changes. Use additional skills only for separate decisions or missing guidance. Verify the result and affected contracts. Reuse applicable evidence. Report remaining gaps. No automatic delegation. Respect explicit independence requirements.
 
-Do not announce internal routing unless requested or required by the host.
+Follow user and host disclosure requirements. Explain skill use when asked or relevant to the outcome.
 ```
