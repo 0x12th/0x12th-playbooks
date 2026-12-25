@@ -330,5 +330,7 @@ python3 .github/scripts/check_skills.py
 sh .github/scripts/check_install.sh
 ```
 
-Behavioral skill changes should also be checked on the required Codex and Zed
-runtimes defined in `docs/behavior-evaluation.md`.
+Run `git diff --check` and follow [Behavior Evaluation](docs/behavior-evaluation.md)
+for release decisions. Select scenarios by the changed risks before testing.
+Behavior changes require Codex and Zed coverage. Keep the remaining catalog
+for targeted regressions. A candidate with gaps can be reviewed before release.

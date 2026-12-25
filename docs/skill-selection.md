@@ -6,6 +6,19 @@ Select the skill for the requested outcome. Cross-references describe ownership.
 Consult another skill for a distinct decision or a material gap in guidance.
 Existing decisions and applicable evidence carry forward.
 
+The same integration can raise four different questions.
+
+| Request | Primary owner |
+|---|---|
+| Should we expand the pilot given incomplete confirmation data? | Product Evolution |
+| Can old and new consumers coexist during rollout? | Engineering Architecture |
+| Does this patch introduce duplicate submissions? | Engineering Code Review |
+| Why was nothing submitted, or can you fix the agreed flow? | Engineering Delivery, read-only for the first question |
+
+For mixed requests preserve each phase’s authority. Do independent work
+without waiting for a decision that affects only another part. A question
+about an existing decision alone does not reopen it.
+
 ## Product Evolution
 
 Use `product-evolution` for product value, current product health or maturity, scope, priority, MVP, customer-request evaluation, roadmap sequencing, or whether something should be built.

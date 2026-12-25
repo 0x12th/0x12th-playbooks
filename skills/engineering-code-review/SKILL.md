@@ -1,11 +1,10 @@
 ---
 name: engineering-code-review
 description: >-
-  Only for requested code inspection, regression or merge assessment,
-  re-review, feedback audits, review comments and reporting existing findings.
-  Read-only. Exclude open-ended comparisons even when a PR is named.
-  Ask which decision matters before choosing any skill if unclear.
-  Migration readiness belongs to system design.
+  Review selected code, a diff, commit, branch or MR/PR for defects or
+  merge safety. Re-review changes, audit feedback or prepare review comments.
+  Read-only. Excludes diagnosis, PR descriptions, product value, system
+  design and deployment readiness.
 ---
 
 # Engineering Code Review
@@ -15,48 +14,23 @@ For a review verdict, lead with `Pass`, `Changes required` or
 If asked only to format a completed review, derive its verdict from the
 supplied record without reopening the investigation. A recommendation audit
 still requires independent verification. Standalone comments use their own format.
-When comparing a change with the status quo, clarify the decision first if
-product value, technical design and merge safety are all plausible.
 
-Assess the specified code against its contract. Accept supplied facts for a
-bounded implementation scenario. Do not invent extra requirements or block
-on hypothetical differences. Report proven maintenance costs separately:
-two independent sources of one policy require synchronized changes even
-when outputs agree. Recommend direct reuse as non-blocking unless required. Use an
-additional reviewer only when requested, required or worth the cost for a
-specific critical risk or a genuinely independent area, subject to host rules.
-A delegated reviewer does not delegate further.
+## Scope and mixed requests
 
-## Boundaries and Routing
+Follow the decision, even when a PR is attached. Assess risks introduced by
+the implementation here. System design, repository-wide assessment and migration
+readiness belong to `engineering-architecture`, product value to `product-evolution`.
+Ask which decision matters only when context cannot disambiguate it.
 
-Use for:
-
-- selected code or file review;
-- diff, patch, change-set, commit, range, or branch review;
-- GitLab merge requests, GitHub pull requests, and equivalent provider change requests;
-- incremental re-review of an updated change;
-- independent audit of comments on a concrete code change;
-- read-only preparation of review comments.
-
-Do not use for:
-
-- generic project or repository review;
-- architecture, target-design, migration-strategy, production, deployment, release, or operational-readiness decisions;
-- product, roadmap, MVP, customer-request, or PRD decisions without a concrete code-review objective;
-- implementation, fixes, tests, merge-conflict resolution, generic CI diagnosis, generic validation, PR preparation, or merging.
-
-A concrete code artifact is a strong signal, but the primary requested decision wins. An attached patch does not turn a target-architecture decision into code review. For "compare/assess" requests, use this skill only if the requested conclusion concerns the correctness of a concrete implementation or merge safety; product scope/value belongs to `product-evolution`, and deciding the merits of a proposed technical design to `engineering-architecture`. Clarify only when the requested conclusion is genuinely unclear.
-
-Mixed intents:
-
-- Review and fix: complete the read-only evidence/findings phase against exact selected text or an immutable change snapshot first, then apply `engineering-delivery` rules in a bounded implementation phase for authorized confirmed fixes. No runtime switch or handoff API is required. If guidance is unavailable, preserve explicit authorization, minimal scope, user work and validation safeguards; disclose missing required guidance rather than invent a mechanism.
-- Review architecture implications of a diff: assess concrete change-level risks here; hand broad boundaries, migration strategy, or target-architecture decisions to `engineering-architecture`.
-- Draft commit messages or MR/PR titles/descriptions: apply `engineering-delivery` artifact-writing rules, including after a review; these are distinct from review comments. Drafting remains separate from commit, push or publication permission. If delivery guidance is unavailable, disclose the gap and preserve explicit language/style instructions, project policy and factuality without guessing conventions.
-- Prepare review comments: use this skill and its comment-style rules; do not replace comments with an MR description.
-- Audit recommendations: use Recommendation Audit only when they concern a concrete code change.
-
-When a requested fix follows review and delivery guidance is incomplete,
-identify the missing guidance in the handoff even if the fix is straightforward.
+- Review and fix: finish read-only findings on the exact supplied selection
+  or pinned snapshot first. Apply `engineering-delivery` guidance for authorized
+  confirmed fixes. Keep optional suggestions separate. No runtime switch needed.
+- Diagnosis, tests, validation, conflict resolution and drafting a commit
+  message or PR description belong to delivery. Review comments belong here.
+  If required delivery guidance is missing, disclose the gap, preserve user
+  work and scope, and respect validation, style and publication constraints.
+- Stay within the requested review. Use extra reviewers only when permitted
+  and required or justified by a concrete independent risk. Never nest reviews.
 
 ## Work Modes
 
@@ -79,23 +53,15 @@ A quick or narrowly focused review cannot produce an unconditional `Pass` unless
 
 ### Selected Code
 
-For an isolated function, snippet or selected file (not a change-set comparison):
+Review the exact supplied text against its stated contract. No Git, CI or
+provider inventory is needed. Inspect a direct dependency only if it can
+change the conclusion. A verdict with concise evidence and material limits
+is enough. No tool use is required for self-contained evidence.
 
-1. Review the exact supplied text and stated contract; this is the review snapshot.
-2. Inspect direct dependencies only if a material conclusion needs them; otherwise stop locally.
-3. Calibrate relevant risks and check implementation simplicity using Review Discipline below; report supported findings with location, trigger, impact, minimal fix direction and confidence. If an unstated input constraint determines correctness, ask explicitly whether that input is allowed.
-4. Lead with a verdict for that selected scope and state material validation limits. A short verdict plus findings/limits is enough; no empty report sections.
-
-No Git refs/OIDs, provider discovery, CI/discussion inventory or large-change ledger
-is required for standalone code. No tools is not itself missing code evidence.
-
-If a concrete failure could change the verdict and the supplied contract does not
-establish whether its triggering input is allowed, describe the failure and ask
-directly whether that input is supported. Use `Blocked by missing evidence` when
-the answer is needed to decide merge safety.
-
-Use the shared trust, finding and verdict rules below; change attribution and
-provider discussion status apply only when a change or discussion is actually reviewed.
+If a reachable failure changes the verdict only under an unstated input
+constraint, show the trigger, ask directly whether it is supported and use
+`Blocked by missing evidence` while that answer is essential. Honor explicit
+constraints. Do not invent requirements or block on hypothetical differences.
 
 ### Change Set
 
@@ -113,21 +79,16 @@ Do not turn review into a repository audit or a redesign.
 
 ### Independent Delivery Review
 
-For an independent review requested by delivery, use the facts below.
-[Independent Review](templates/independent-review.md) is an optional aid.
-Delivery owns reviewer selection and follow-up.
-
-- For whole-feature review, cover the feature since its resolved immutable base, including explicitly selected staged, unstaged, and untracked feature content when part of delivery. Exclude unrelated user work; the last commit alone may omit delivered behavior.
-- Require exact captured source, the complete diff for the assigned scope, and access to relevant dependency evidence. Keep this snapshot fixed throughout review. Stop on snapshot drift; report missing material content as a coverage limit.
-- Receive the original task, accepted requirements, accepted design constraints and decisions with material rationale, and actual validation results tied to the snapshot.
-- Start without the author's implementation conversation, self-assessment, or other reviewers' findings. Accepted decisions and their rationale remain necessary task evidence.
-- As the general reviewer, check requirements, correctness, integration with existing behavior and contracts, and implementation simplicity; apply the usual validation and coverage rules.
-- If assigned a focused simplicity/integration review, examine the named structural decision and its impact cone. Report only that scope; a focused pass does not replace general coverage.
-- Stay read-only. A delegated reviewer does not spawn further reviewers or apply fixes.
-- Challenge choices through reachable behavior, concrete consequences, and a minimal viable remedy. Preserve accepted constraints, justified responsibility boundaries, and compatibility; zero findings is a valid result.
-- Return the existing finding/report contract for aggregation and Recommendation Audit. Keep defects, optional improvements, and missing evidence distinct.
-
-Standalone review still works without subagent support. Do not claim a fresh independent reviewer when the author performed the review in the same context.
+Delivery owns selection and follow-up. A fresh reviewer receives the task,
+accepted decisions and rationale, exact sources and diff, relevant dependencies
+and actual validation, without author reasoning, conclusions or earlier reviews.
+Cover the assigned feature since its immutable base, including selected local
+changes and untracked files, excluding unrelated work. Stop on snapshot drift.
+Assess requirements, correctness, integration and simplicity within that scope.
+A focused assessment cannot substitute for general coverage. Return supported
+findings and gaps, including a clean result when warranted. No edits or further
+delegation. Self-review cannot satisfy independence. See the optional
+[Independent Review](templates/independent-review.md) packet.
 
 ## Target and Immutable Snapshot
 
@@ -228,23 +189,16 @@ For idempotency, concurrency, retries, performance and reliability findings, ide
 
 ### Review lenses
 
-Inspect relevant changes independently for:
+Follow changed behavior through affected callers, persistent state and
+observable effects. Test claims against the actual ordering: what can already
+have happened when the next step fails, and what can run again? Attribute
+each violated guarantee separately and preserve allowed repeated effects.
+Check applicable requirements, compatibility, security, cost, tests and standards.
 
-- requirements and scope compliance;
-- correctness and behavioral regression;
-- data integrity, state, transactions, retries, idempotency, and concurrency;
-- error handling and reliability;
-- security and privacy;
-- public API, schema, and compatibility breaks;
-- performance and resource use when relevant;
-- tests and correctly attributed CI evidence;
-- documented repository standards;
-- implementation simplicity and integration: compare changed behavior against a smaller viable option or existing mechanism where applicable;
-- maintainability only when delivery impact is concrete.
-
-Check avoidable complexity in every general review within scope: unnecessary layers, wrappers, extensibility, configuration, duplicated mechanisms, speculative defenses and test/operational burden. A finding requires a concrete consequence and a simpler feasible remedy that preserves accepted guarantees and compatibility. Keep optional cleanups non-blocking; block only for a demonstrated merge-safety issue. Do not judge by line count or force a finding when none is supported.
-
-Aggregate into one prioritized report. Do not produce competing Standards and Spec reviews, and deduplicate symptoms that share one root cause.
+In general reviews consider simpler existing mechanisms. Two independent
+implementations of one policy can drift even if outputs agree. Suggest direct
+reuse when feasible and compatible. Keep maintenance costs non-blocking unless
+they demonstrably affect merge safety. Deduplicate symptoms by cause.
 
 Expand context only as needed: changed lines; containing function/class/config; direct callers, callees, and affected types; related tests; affected API/schema/migration/flag/runtime configuration; then history or blame only when intent or regression cannot otherwise be established. Pre-existing unrelated defects are not findings.
 
@@ -252,8 +206,7 @@ Use provider CI first only when it belongs to the pinned snapshot and is not sta
 
 Distinguish `verified by local validation`, `covered by provider CI`, `inferred from code`, and `not verified`. Do not call a failing check a regression until attribution is established. A missing check is a finding only when tied to a concrete risk; otherwise it is a validation gap.
 
-Trace each retry effect against its own guarantee. Fix only the violated
-guarantee, preserving permitted writes.
+Never let a green check on a different revision or path outweigh a concrete counterexample.
 
 Analyze current code before comparing existing discussions. Reference an open blocker by thread in the verdict, outside the list and count of new findings. Do not duplicate a verified open finding, inherit an external claim without evidence, or trust resolved/outdated threads without checking the pinned revision.
 
@@ -296,35 +249,12 @@ Incremental Re-review requires the previous snapshot and finding/coverage state.
 
 ## Report Contract
 
-Put verdict and findings before summary. For Selected Code, use its short result contract above. For change sets, print only non-empty sections:
-
-```text
-Verdict: Pass | Changes required | Blocked by missing evidence
-
-Scope:
-- reviewed target and pinned snapshot
-- mode/focus and material risk assumptions, when they affect the verdict
-- material limitations
-
-Blocking findings:
-- ...
-
-Non-blocking findings:
-- ...
-
-Questions / missing evidence:
-- ...
-
-Validation:
-- provider CI
-- locally run checks
-- checks not run
-
-Coverage:
-- reviewed / limited / skipped / generated
-```
-
-A clean review explicitly states that no confirmed blockers were found and still reports material validation or coverage limits. Do not dump raw diffs or large code blocks.
+Lead with the verdict for a review, then the findings in priority order.
+For a change set identify the pinned scope, material assumptions, validation
+(including relevant CI) and coverage limits. Say when no blockers were found.
+Use only useful sections. Keep questions separate from findings and avoid raw
+diffs. For a confirmed blocker use `Changes required` even with other gaps.
+Use the shorter Selected Code contract for standalone code.
 
 ## Prepared Review Comments
 

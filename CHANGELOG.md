@@ -2,6 +2,16 @@
 
 All notable changes to this repository are documented in this file.
 
+## Unreleased
+
+### Changed
+
+- Choose verification and independent review by contract risk and applicable project requirements. Reuse valid checks and keep publication separate from drafting.
+- Check integration outcomes at the receiver, diagnose stage losses, and preserve promised outputs on partial failure.
+- Keep reviews scoped to the requested change. Trace observable effects across retries and distinguish a confirmed blocker from incomplete coverage.
+- Check technical feasibility and mixed-version recovery. Base investment decisions on measured user outcomes and identify missing observations.
+- Select release scenarios by affected risk on Codex and Zed. Keep the full scenario library for broader audits. A confirmed critical failure blocks release on its first occurrence.
+
 ## 0.21.1 - 2026-12-13
 
 ### Fixed

@@ -45,8 +45,8 @@ Load supporting references only when needed:
 - `references/decision-model.md`: use for arbitration between competing initiatives,
   including team scoring rules, and complex roadmap, value or risk decisions.
 - `references/modes.md`: use when the output needs a fuller mode-specific structure.
-- `references/evidence-rules.md`: use when assumptions, unknowns, validation, metrics,
-  or customer evidence are central.
+- `references/evidence-rules.md`: use for unresolved questions about
+  evidence quality, metric design or pilot gates.
 
 Templates are optional output aids:
 
@@ -113,60 +113,25 @@ and reversibility. Reuse accepted facts. Where allowed, delegate only when
 independent evidence or parallel investigation merits the added cost.
 A roadmap, specification or pilot plan needs a real decision or a request.
 
-## Decision Principles
+## Evidence and decision
 
-Problem before solution. Do not assume the user's proposed feature is the right
-answer. Challenge the premise politely and concretely.
+Distinguish observed user outcomes from proxies. Implementation proves
+capability, not demand or adoption. For a funnel or pilot, check who was
+eligible, what was measured and what is missing. Compare like populations
+and time windows. An unobserved outcome is neither success nor failure.
+Avoid causal or population claims from a selected sample.
 
-Evidence before ambition. Prefer current customer pain, usage data, sales
-friction, retention signals, support load, workflow observation, or committed
-pilot demand over imagined future usage.
+Rank options by relevant user impact, strength of evidence, total cost and
+what must wait. Account for adoption, support and delay where material.
+Do not score incomparable signals as if they shared a denominator. If the
+roadmap or costs are unknown, state what could reverse the ranking.
+Challenge the premise when a smaller intervention or no build is better.
 
-Maximum result per unit of effort. Always look for cheaper, faster, simpler, and
-smaller ways to deliver comparable value.
-
-Prioritization over ideation. Do not produce broad feature lists unless the user
-asks for options. Even then, rank and reject.
-
-Value over technical elegance. Product value includes user value, customer value,
-business value, adoption likelihood, sales impact, retention impact, support
-impact, and implementation/support cost.
-
-Pilot-first. Prefer hypothesis checks, limited pilots, manual concierge flows,
-feature flags, phased rollout, or narrow customer validation before large builds.
-
-Explicit tradeoffs. Every recommendation should explain what is gained, what is
-paid, and which alternatives are delayed.
-
-Roadmap context. If the existing roadmap is unknown, state that priority is
-conditional. Do not invent roadmap commitments.
-
-Consider adoption, onboarding, pricing, support, ongoing maintenance and cost
-of delay where they affect the recommendation. Include success criteria,
-non-goals and a validation path when needed to bound an investment.
-
-## Output Discipline
-
-Answer the decision directly. Lead with the recommendation, then explain why.
-
-Do not present a proposed feature as inevitable. Use language such as:
-
-```text
-Recommendation: Pilot First.
-```
-
-or:
-
-```text
-Recommendation: Do Not Do in the proposed form.
-```
-
-Keep outputs practical. Avoid generic product-management theory, generic
-framework exposition, long brainstorming lists, or abstract market commentary.
-
-When evidence is missing, state what is unknown and make the recommendation
-conditional rather than asking for broad discovery by default. Ask questions only
-when the missing information prevents a useful decision.
+Lead with the recommendation in the user's language. For an uncertain
+investment, propose the cheapest check of the actual outcome. State what
+would justify proceeding, changing course or stopping, including material
+guardrails. Distinguish proposed thresholds from commitments. Ask only
+when missing evidence prevents a useful conditional decision.
 
 ## Handoff Rules
 

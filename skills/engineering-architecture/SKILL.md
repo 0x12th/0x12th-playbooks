@@ -12,15 +12,14 @@ description: >-
 Decide how the system should evolve safely, reducing maintenance, operational,
 migration and cognitive cost. This skill reviews and advises; it does not edit code.
 
-When prioritizing work, separate the first investigation from the first
-fix. For each option, compare urgency and impact against both verification
-cost and total repair cost, including rollout. If repair cost is unknown,
-say how it could change the order before committing to a fix.
+First rule out options that violate a hard constraint. If none qualify,
+say so and name the smallest feasibility check that could open another path.
+Trace the mechanism that matters (where work runs, state lives or a dependency
+is required). A different interface alone may leave that dependency intact.
 
-If a migration cannot recover from partial failure, block implementation.
-Require a viable rollback or safe mitigation design before work starts.
-Specify how to validate it before rollout. Give this decision even when
-implementation details are missing.
+Distinguish the cheapest investigation from the first fix. Weigh urgency
+and impact against verification, repair and rollout costs. State which unknown
+could change the order.
 
 ## Boundaries and Intent
 
@@ -34,8 +33,8 @@ scope (`product-evolution`); concrete selected-code, diff, commit, branch or MR/
 review (`engineering-code-review`); or diagnosis, fixes, tests, validation, local
 refactoring and PR preparation (`engineering-delivery`). The primary decision
 wins: an attached diff may inform an architecture decision without changing its owner.
-If implementation needs an unresolved architecture decision, answer that decision
-only; a recommendation is not permission to implement it.
+A design recommendation grants no edit authority. Keep any separately
+authorized delivery work within its agreed scope.
 
 ## Mode Selection
 
@@ -57,7 +56,7 @@ critical choice or parallel study of large areas justifies coordination cost.
 
 ## Requirement Preservation and Decision Convergence
 
-For a bounded design question, follow the verdict with one sentence stating the concrete user goal and existing behavior. Treat confirmed requirements, explicit constraints, and previously accepted decisions as invariants across follow-up turns. A user's dissatisfaction with an API shape is not permission to change domain semantics, resource identity, lifecycle, or supported operations.
+Ground a bounded design decision in the concrete user goal and existing behavior. Treat confirmed requirements, explicit constraints, and previously accepted decisions as invariants across follow-up turns. A user's dissatisfaction with an API shape is not permission to change domain semantics, resource identity, lifecycle, or supported operations.
 
 - Solve at the narrowest layer that can address the stated concern (for example, request schema before resource model, resource model before service boundaries). Escalate only with evidence that the narrower option cannot satisfy a confirmed requirement or carries material cost.
 - Label any new lifecycle restriction or behavior as a **proposal**, and state what user scenario motivates it. Never introduce restrictions merely to justify a preferred decomposition.
@@ -96,7 +95,8 @@ unavailable and apply this core. Keep the limits visible in the decision.
    permits broad coverage; a local question does not. Use the smallest sufficient
    exploration budget and stop when new evidence will not change the conclusion,
    or needed operational/stakeholder evidence is unavailable.
-3. **Separate evidence from assumptions.** Tie findings to current code, contracts,
+3. **Separate evidence from assumptions.** Check actual wiring before drawing
+   conclusions from a platform capability or default. Tie findings to current code, contracts,
    tests, operational signals or explicit constraints. Never invent traffic, scale,
    incidents, ownership or business requirements. Optional already-available memory
    is supplemental and unverified until corroborated; it cannot expand scope.
@@ -122,12 +122,14 @@ unavailable and apply this core. Keep the limits visible in the decision.
    then the next safe step and independently shippable intermediate states before
    a target architecture. Address ownership, migration duration, old/new coexistence,
    observability, validation, rollback or mitigation of partial failure, and cleanup
-   criteria. Missing essential recovery is Required before implementation, not an
-   optional follow-up. Do not propose a target change when none is justified.
+   criteria. Check who can still consume data produced during mixed versions
+   and after rollback, including queued or persisted work. Reverting code
+   may leave incompatible state. Block implementation without a viable
+   recovery design. Require evidence of recovery before rollout.
 
 ## Result Contract
 
-Lead with `Verdict: <mode-appropriate decision>`. Use the input/user language;
+Lead with the decision. Use `Verdict:` for formal reports. Use the input/user language;
 preserve identifiers, paths, commands and quoted source text. Report results,
 evidence and limitations, not hidden reasoning, traversal logs or routing narration
 (unless user/host requires disclosure). No raw patches unless requested.
@@ -152,9 +154,8 @@ structure or transitions. Keep them focused.
 
 Use the core alone when sufficient. Consult the relevant reference for a
 specific question, including review rules for gaps in Full or Readiness coverage.
-For a project review with unknown installation layout, check that the
-references directory exists without reading its contents. Retain the core safeguards and limit claims
-when guidance is missing. Do not install anything.
+When relying on a resource, check its availability. Retain core safeguards
+and disclose known missing guidance. Do not install anything.
 
 | Need | Direct resource |
 |---|---|
