@@ -8,8 +8,8 @@ Stop when enough evidence exists to answer the user. The goal is sufficient evid
 
 | Mode | Budget |
 |---|---|
-| Quick scan | 5-15 files |
-| Focused review | 10-30 files |
+| Quick scan | Representative entrypoints and evidence of the largest risks |
+| Focused review | Requested component and relevant direct dependencies |
 | Design challenge | Only modules directly involved in the proposal |
 | Decision support | Only evidence needed to compare options |
 | Migration review | Migration path, affected contracts, data ownership, rollout, rollback, validation, observability |

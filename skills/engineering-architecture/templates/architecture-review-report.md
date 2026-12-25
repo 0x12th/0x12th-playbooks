@@ -122,6 +122,8 @@ Verdict: <mode-appropriate decision>
 
 ## 5. Recommended Roadmap
 
+Omit this section unless sequencing distinct actions adds information.
+
 ### Now
 
 - 

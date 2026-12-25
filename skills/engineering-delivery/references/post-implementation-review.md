@@ -1,91 +1,43 @@
 # Post-Implementation Review
 
-Use when independent completion review is required by the risk-based policy in
-`SKILL.md`, after meaningful validation. Do not start a review cycle solely
-because behavior changed.
-Delivery coordinates the cycle; `engineering-code-review` owns the read-only
-assessment. An implementation request covers this assessment and confirmed
-in-scope fixes. Existing authorization boundaries still govern optional changes,
-new product/architecture decisions and external publication.
+Use for requested independent review or a material concern where fresh
+judgment justifies the cost. Respect host permissions. Delivery owns fixes.
+`engineering-code-review` provides review guidance when needed.
 
-## Prepare the Review
+## Independence and coverage
 
-1. Resolve the feature's original base and exact final state. Review the whole
-   feature, including its integration, rather than only the most recent commit.
-2. Explicitly select the task's committed, staged, unstaged and untracked files
-   that form the delivered result. Preserve unrelated user work. Use immutable
-   OIDs for commits and captured contents with a file inventory for local changes;
-   do not commit, stash, reset or switch the user's checkout just to obtain a diff.
-3. Give the reviewer original requirements, accepted design constraints/decisions
-   and material rationale, applicable project rules, the snapshot and access to
-   relevant callers, dependencies, contracts and tests. Attach actual validation
-   with its scope and revision. Missing evidence stays unknown.
-4. Start a fresh context using code review's `templates/independent-review.md`.
-   Exclude the authoring conversation, self-assessment and other reviewers'
-   conclusions. Accepted constraints remain visible; ignorance of requirements
-   is not independence. Do not make concurrent edits to the reviewed snapshot.
+- Capture the agreed scope at its resolved base and final state. Whole-feature
+  review includes all relevant commits and selected staged, unstaged and
+  untracked contents, excluding unrelated work. Use immutable IDs or an exact
+  local inventory. Never switch, stash, reset or commit merely for review.
+- Provide requirements, accepted constraints and rationale, project rules,
+  relevant dependencies and actual validation tied to that snapshot. Exclude
+  the author's discussion, self-assessment and competing verdicts. Reviewers
+  stay read-only and do not delegate further or publish.
+- Reuse independent evidence only with known provenance and applicable coverage.
+  A stale snapshot or unknown origin cannot establish independent approval.
+  If a fresh context is unavailable, state what was checked and what remains
+  unmet. A same-session role change is self-review.
 
-If a file or revision moves, mark the review stale and re-pin the result before
-using its findings. Do not silently mix new content into an existing review.
+## What merits further work
 
-## Choose the Review Scope
+For whole-feature review cover requirements, correctness, integration and
+simplicity. A focused review answers the assigned question. For example, test
+whether removing an adapter would duplicate policy or break actual consumers.
+A focused opinion alone cannot clear the whole feature. Preserve justified
+boundaries. A clean result is valid.
 
-One general reviewer checks requirements, correctness, integration and useful
-simplification. A clean, supported review is a valid result; no finding quota.
+Verify disputed findings against the snapshot, a reachable counterexample or
+a focused check. Distinguish defects, optional improvements, already addressed
+issues, incorrect premises and missing evidence. Deduplicate by cause.
+Fix confirmed in-scope defects and verify affected paths. Avoid redesign,
+new product decisions or publication without authorization.
 
-Consider one additional fresh reviewer when the change introduces a new layer,
-dependency, state owner, parallel execution/compatibility path or shared contract
-and a named structural question needs separate judgment. State that question
-and the affected scope. Do not add a reviewer just because the diff is long or
-the desired tone is "harsh". Both reviewers use the same snapshot and work
-without seeing each other's findings.
-
-For change-level complexity, use code review's simplicity/integration criteria.
-For a necessary design choice, use `engineering-architecture` in Design Challenge
-mode for that choice only. Preserve accepted behavior; a broader redesign is a
-proposal. Neither reviewer edits code, posts comments or spawns other reviewers.
-
-If fresh context cannot be created, apply the same review rules in a separate
-self-review pass. Report `independent review unavailable`, give the capability
-limit and a reusable review brief for another session. Do not stop ordinary
-scoped implementation solely because delegation is absent; do not declare an
-explicit independent-approval requirement satisfied.
-
-## Verify, Fix and Converge
-
-- Reconcile one prioritized report, deduplicated by root cause. Keep blocking
-  defects, optional improvements and missing evidence distinct.
-- Check each finding against the snapshot before accepting it. Use Recommendation
-  Audit for disputed/external feedback: Correct, Correct but optional, Incorrect,
-  Already addressed or Invalid premise. Agreement between agents is not proof.
-  A code trace, reachable counterexample or focused check must support a defect;
-  a simplification needs a viable alternative preserving the accepted constraints.
-- Apply confirmed fixes within existing authorization and validate their affected
-  behavior. Do not turn optional suggestions into mandatory rewrites. Escalate a
-  genuine unresolved product/design decision with the evidence needed to decide.
-- For review-and-fix, an already completed review can serve as the full pass when
-  its independent origin and complete coverage of the same feature snapshot are
-  verified. Establish who reviewed it and that the review ran without the author's
-  implementation conversation. A self-review or review of unknown origin is supporting
-  evidence; it does not satisfy or consume the independent full pass. Obtain that
-  pass when available; otherwise apply the explicit capability fallback above.
-  Do not restart a qualifying independent cycle merely because delivery applied fixes.
-- Have a reviewer independent of the implementation context perform at most one
-  Incremental Re-review after the full pass. The original independent reviewer
-  may return, or another can use the prior snapshot, findings and coverage.
-  Check the new snapshot, fixes and their impact cones; carry forward valid
-  coverage and unresolved findings. If lineage or coverage is invalid, replace
-  the targeted re-review with a full review within that same remaining round.
-  Completion depends on sufficient restored coverage and no unresolved blockers;
-  the fallback does not reset the budget. Report any material defect found, but
-  do not keep mining unchanged code for fresh cosmetic work.
-- After the repeat, report unresolved blockers/questions and the next needed
-  decision. Additional review requires a stated new reason or explicit request;
-  never repeat until an empty report or claim readiness because the limit expired.
-
-Report what was implemented, actual validation, review type and snapshot, fixes
-or justified dismissals, and material remaining risk. A clean implementation can
-be reported with an independent-review gap, but not as independently approved.
+Carry forward unaffected coverage. Seek further review only for a requirement,
+a material unresolved question or lost coverage that warrants independent
+judgment. Re-pin changed inputs and restore necessary coverage before relying
+on a verdict. Report actual checks and remaining blockers. Never repeat reviews
+just to produce an empty report.
 
 ## Learn from Confirmed Misses
 

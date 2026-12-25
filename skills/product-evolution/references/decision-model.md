@@ -5,7 +5,7 @@ several initiatives compete for roadmap capacity.
 
 ## Default Comparison
 
-Always compare:
+Compare the viable alternatives that could change the decision. Consider
 
 1. Current state or do nothing.
 2. Smallest useful change.

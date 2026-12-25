@@ -2,20 +2,22 @@
 
 This is the canonical maintainer cross-skill routing document. Select from the user's primary requested decision, not broad repository context or one attached artifact. README/bootstrap are entry aids; each installed SKILL.md keeps its own positive/negative triggers and safe core. Installed skills do not depend on this nonbundled document.
 
-Use this decision graph when multiple layers are needed:
+Select the skill for the requested outcome. Cross-references describe ownership.
+Consult another skill for a distinct decision or a material gap in guidance.
+Existing decisions and applicable evidence carry forward.
 
-```text
-product-evolution
-        |
-engineering-architecture
-        |
-+-------------------------+
-| engineering-code-review |
-| engineering-delivery    |
-+-------------------------+
+The same integration can raise four different questions.
 
-engineering-delivery -> engineering-code-review -> engineering-delivery (confirmed fixes)
-```
+| Request | Primary owner |
+|---|---|
+| Should we expand the pilot given incomplete confirmation data? | Product Evolution |
+| Can old and new consumers coexist during rollout? | Engineering Architecture |
+| Does this patch introduce duplicate submissions? | Engineering Code Review |
+| Why was nothing submitted, or can you fix the agreed flow? | Engineering Delivery, read-only for the first question |
+
+For mixed requests preserve each phase’s authority. Do independent work
+without waiting for a decision that affects only another part. A question
+about an existing decision alone does not reopen it.
 
 ## Product Evolution
 
@@ -101,18 +103,11 @@ Diagnostic questions and assessment-only requests stay read-only. Explicit inten
 
 Do not use for concrete code/change-set review, product decisions, or architecture/readiness decisions.
 
-After implementation, delivery performs a bounded self-check and sufficient
-validation. It invokes independent `engineering-code-review` as a read-only
-phase for high-risk changes, explicit project/user review requirements, or a
-concrete unresolved correctness or integration concern needing independent
-judgment. Low- and medium-risk changes otherwise finish without delegation;
-a behavior change alone is not a review trigger. When review is required,
-delivery coordinates the snapshot, findings and bounded correction cycle;
-review retains assessment ownership. A named structural decision can use
-Architecture Design Challenge.
-This adds neither a Review work mode to Delivery nor a second automatic owner.
-See [Review Workflow](review-workflow.md); installed runtime instructions live
-in the skills themselves.
+Delivery verifies the final result and affected contracts. Higher risk calls
+for stronger evidence. Independent review is required by explicit user or
+project rules and otherwise optional when it adds enough value. A separate
+review, if chosen, stays read-only. Reuse valid coverage and verify the
+impact of fixes. See [Review Workflow](review-workflow.md).
 
 ## Examples
 
@@ -141,7 +136,7 @@ in the skills themselves.
 ## Mixed Intents
 
 - `Review this PR and fix confirmed blockers`: finish read-only evidence/findings against the pinned change snapshot (or exact selected text), then apply `engineering-delivery` rules to authorized confirmed fixes in a bounded implementation phase. No runtime switch/handoff API is needed. If required guidance is missing, disclose it and preserve authorization, selected scope, user work and validation safeguards.
-- `Implement this feature`: delivery implements, validates and self-checks, then coordinates independent completion review and authorized confirmed fixes when the risk-based policy requires it. A qualifying existing full review counts as the first pass; fixes do not restart the cycle.
+- `Implement this feature`: delivery implements and verifies the accepted behavior. A feature request alone does not trigger a review cycle.
 - `Quick-review PR #42`: use `engineering-code-review`, but quick/partial coverage cannot produce an unconditional `Pass`.
 - `Is this deployment design acceptable?`: use `engineering-architecture`; an attached change does not replace the architecture decision.
 - `Prepare this PR`: `engineering-delivery` unless the user specifically requests review-comment preparation.

@@ -19,6 +19,12 @@ These guidelines keep skills useful for AI coding agents without increasing cont
 - validate behavior changes with representative agent scenarios;
 - avoid overlapping automatic triggers between skills with exclusive ownership.
 
+Keep the shortest rule that transfers to another task. Before adding an
+example, distinguish a missing instruction from a missing tool, a failed
+read or a weak fixture. Put regression inputs in the evaluation library.
+Remove superseded instructions and check the standalone safety core.
+A shorter file or cheaper run alone is insufficient evidence of better work.
+
 ## Skill Entry Points
 
 `SKILL.md` should contain:

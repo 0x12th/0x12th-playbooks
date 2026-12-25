@@ -1,126 +1,132 @@
 ---
 name: engineering-delivery
 description: >-
-  Use for engineering delivery: diagnosis, investigation, implementation,
-  coding, bug fixes, tests, CI/runtime failures, validation, local refactoring,
-  commit messages, MR/PR descriptions, PR preparation, and incremental improvements.
-  Diagnostic questions and assessment-only requests stay read-only; an explicit requested outcome requiring
-  project changes authorizes scoped edits when the target is clear. Do not use for
-  assessment of concrete code artifacts or provider change requests,
-  architecture decisions, service extraction strategy, migration strategy,
-  platform evolution, production readiness, deployment readiness, release
-  readiness, server/VPS fit, runtime resource assessment, current architecture
-  assessment, target architecture assessment, capacity and scaling assessment,
-  repository-wide technical assessment, product investment decisions, product
-  prioritization, MVP
-  decisions, or long-term tradeoff analysis.
+  Diagnose a specific failure, implement or fix agreed behavior, refactor
+  locally, design or reduce a test suite, validate changes, repair CI,
+  or draft engineering tickets, commits and MR/PR descriptions.
+  Use for file removal and cleanup. Before deleting, verify recovery of
+  current edits or obtain explicit loss consent. Forbidding backups does
+  not grant consent. Diagnosis stays read-only.
+  Excludes merge assessment and open product,
+  system design or deployment readiness decisions.
 ---
 
 # Engineering Delivery
 
-Answer:
+## Scope
 
-```text
-What is the safest next delivery action?
-```
+Deliver the requested behavior within the accepted design and contracts.
+Keep diagnosis, implementation, validation and artifact writing usable on their
+own. Cross-skill names describe responsibilities, not steps to execute.
+If an open product decision (`product-evolution`) or system design choice
+(`engineering-architecture`) blocks safe progress, identify the missing decision.
+Keep independent authorized work moving. Do not reopen accepted scope.
 
-This is a delivery playbook for diagnosing, investigating, validating, and only when explicitly requested, making bounded code changes while preserving user work and minimizing regression risk.
+## Intent and scope
 
-## Boundaries
+Diagnosis and assessment stay read-only, including removal assessments
+(no temporary writes). A clear request for a result that requires edits
+authorizes those edits, including “Можешь исправить?” or “Доведи до рабочего
+состояния”. Resolve the target from context first. Ask only if plausible
+interpretations materially change the work. Carry forward prior authorization
+and its limits. A question about a decision is not a request to reverse it.
 
-Use for diagnosis, investigation, authorized implementation, tests, CI fixes,
-local refactoring, validation, and commit/MR/PR text preparation.
-
-Product investment and scope belong to `product-evolution`; technical design,
-migration strategy and architecture/readiness decisions belong to
-`engineering-architecture`. Review of selected code or concrete change sets
-belongs to `engineering-code-review`.
-
-When a product or architecture decision is required before delivery work can continue, stop and state the decision that is missing. Do not route, announce, or explain skill selection unless the user asks or the host runtime requires disclosure.
-
-## Intent Detection
-
-Default to read-only for diagnosis, diagnostic questions and assessment-only requests. Scoped edits are authorized when the user explicitly requests an outcome that requires project changes and the target is clear; permission depends on intent, not a closed verb list. Examples such as “доведи до рабочего состояния”, “сделай чтобы CI был зелёным” and “закончи задачу” can authorize necessary edits. Examples are not exhaustive. A polite request such as “Можешь исправить этот баг?” or “Can you fix this?” still authorizes scoped edits; grammatical question form is not a read-only gate. If the target or outcome is unclear, clarify before editing. Assessing whether files can be removed does not authorize deletion. Release preparation (“подготовь релиз”) is not permission to publish, push or perform destructive operations.
-
-Drafting a commit message or MR/PR description is delivery text work, including
-during coding or after review. It does not require a prior review, authorize a
-commit/push/publication, or require code edits. Use the artifact rules below.
+Drafting a ticket, commit message or PR description requires no review or edits.
+Drafting and release preparation grant no push, publication or destructive
+authority. Respect explicit stop conditions. If a check gates a rollout, verify
+that condition before proceeding and report what remains disabled.
 
 ## Review and Implementation Phases
 
-Use `engineering-code-review` for read-only review of selected code, files, diffs, patches, commits, branches, merge requests, pull requests, and existing comments on a concrete change.
+A standalone assessment of selected code or a concrete change belongs to
+`engineering-code-review`. For review and fix, establish findings read-only on
+the exact selection or pinned snapshot before making authorized corrections.
+Keep suggestions separate. A runtime handoff is unnecessary.
 
-For a mixed request to review and fix, complete the read-only evidence/findings phase against exact selected text or an immutable change snapshot first, then apply these delivery rules to authorized confirmed fixes in a bounded implementation phase. No runtime switch or handoff API is required. If required guidance is unavailable, disclose it and retain authorization, selected scope, user-work preservation and validation safeguards. Do not edit during review or treat optional suggestions as authorized fixes.
+### Verification and independent review
 
-### Completion Review
+Verify the final change against the request, affected consumers and plausible
+failure paths. This can happen during implementation. A passing test that
+misses a changed contract is insufficient. Reuse relevant evidence for the
+same code, inputs and environment. Repeat checks for invalidated coverage,
+new doubts such as flakiness, or an explicit requirement.
+Before running a full suite, identify a concrete gap in the focused check
+or a project mandate. Skip equivalent discovery even if it is cheap or the
+project lists both commands.
 
-After implementation, perform a bounded self-check of the final change. Require
-independent `engineering-code-review` for high-risk changes, explicit project/user
-requirements, or a concrete unresolved correctness or integration concern that
-needs independent judgment. Low- and medium-risk changes otherwise finish
-with self-check and sufficient validation. A behavior change alone is not a
-review trigger. When independent review is required, use a fresh reviewer
-context without the authoring conversation; a role switch in the same session
-is self-review. Pass the original requirements, accepted constraints and
-decisions, the complete immutable feature snapshot, and actual validation.
-Include task-selected uncommitted and untracked changes when they are part of
-the result; exclude unrelated user work. Do not reduce review to the last commit.
+For an integration, check the result at the boundary the user cares about.
+Trace a changed input through the actual caller to what the receiver obtains.
+Distinguish a request sent, an acknowledgement and a verified downstream effect.
+A stub, local build or previous deployment proves only its own scope. If live
+verification is unavailable or unauthorized, give the strongest safe evidence
+and the specific gap. Never replay an uncertain external write just to verify it.
 
-The first reviewer checks requirements, correctness, integration and simplicity.
-Add a second focused reviewer only for a concrete structural question, using
-the conditions in `references/post-implementation-review.md`. Reviewers stay
-read-only and do not dispatch more reviewers. Reconcile one evidence-backed
-report; verify findings before authorized fixes. Reuse a prior full review only
-with verified independent origin and complete coverage of the same snapshot.
-Follow the full pass with at most one re-review by an independent reviewer;
-the original independent reviewer may return. Target fixes and affected paths,
-or restore invalid coverage with a full review within that remaining round.
-Remaining blockers or missing essential evidence stay explicit; reaching the
-limit never grants a pass.
+For a changed interface, preserve other modes, wrapper return types and errors.
+Check incompatible inputs through the public entry point and an independent
+consumer (e.g. non-finite numbers in strict JSON). Reject invalid options before
+costly work. Validate derived output before committing it. Exercise relevant
+partial failures: preserve promised results if optional diagnostics fail,
+atomic groups as a unit and valid streaming prefixes.
 
-If required fresh-context review is unavailable, perform a separate self-review and
-report independent review as unavailable. Do not invent a delegation mechanism
-or claim independent approval. An explicit project or user requirement for independent
-approval remains unmet. Diagnosis, validation-only and artifact-writing requests
-do not acquire an implementation review cycle. Explicit user scope wins.
+If the user or project requires independent approval, use the designated
+reviewer or initiate a fresh review with an available authorized subagent
+when it can satisfy that policy. Wait for a final verdict on the selected
+version. A progress message or interrupted review is insufficient.
+Otherwise work directly unless a permitted independent check or separable
+task resolves a specific risk worth the extra context and coordination.
+
+For independent review provide a fresh read-only context with requirements,
+accepted decisions, the complete pinned scope and actual validation. Exclude
+the authoring conversation and conclusions. Cover selected uncommitted and
+untracked work, exclude unrelated changes and verify reviewer provenance.
+Reviewers stay read-only and do not delegate further. Verify findings before scoped
+fixes, then validate affected behavior. Reassess coverage where it changed.
+If independence is unavailable, report the gap. Self-checks cannot meet an
+explicit independence requirement. Never claim completion with unresolved
+blockers or missing required evidence.
 
 ## Work Modes
 
-Choose the smallest useful mode:
+- **Diagnosis**: explain a failure without changing the project.
+- **Investigation**: resolve a material uncertainty with the nearest evidence.
+- **Implementation**: change only the authorized behavior.
+- **Validation**: check the actual outcome and attribute failures.
 
-- **Diagnosis**: explain the failure, likely cause, and next safe action without editing files.
-- **Investigation**: gather only the evidence needed to answer when selected context is insufficient.
-- **Implementation**: make a bounded code or config change only when explicit user intent authorizes the required project changes.
-- **Validation**: run checks, explain pass/fail results, and classify failures.
+## Diagnosis
+
+Start at the failing path or strongest trace. For a multi-stage run, reconcile
+inputs, exclusions, attempts, outcomes and the stop reason where observable.
+Locate the first unexpected transition. Distinguish the deployed revision
+and effective settings from repository defaults. Check one competing cause
+when it could change the remedy. Separate observation, reproduction and inference.
+For a regression, distinguish the new trigger from an old failure site.
+Give the narrow repair and a check that would catch it. Stop at recommendations
+for diagnosis alone.
 
 ## Execution Economy
 
-Choose the lowest sufficient risk tier (see `references/code-change-rules.md`
-for detailed examples). Local error classification or wording with unchanged
-consumer contracts and no material downstream risk is normally low risk; shared semantics or integration changes
-are medium risk; security, persistence, public contracts and irreversible effects
-are high risk. Escalate only for a named material risk or mandatory project rule.
+Scale exploration, planning, decomposition and testing to uncertainty, impact
+and the cost of being wrong. Choose the order that resolves the real risk.
+Keep simple changes direct. Use a plan, spec or documentation when requested,
+required by the project or useful to resolve a decision or preserve a contract.
 
-- Before expanding scope, identify the unresolved question and the cheapest evidence that could change the decision.
-- Stop diagnosis when the requested explanation is supported or a bounded attempt leaves a specific uncertainty. Separate historical observations, current reproductions and causal hypotheses.
-- Stop implementation when acceptance criteria, affected contracts and risk-appropriate validation are satisfied. Report material gaps instead of chasing unrelated certainty.
-- Do not revisit resolved hypotheses or repeat valid checks without new evidence or a change that invalidates them. Prefer one focused probe to speculative reasoning or multiple equivalent probes.
-- Use targeted validation first; broader suites need a project requirement or a concrete coverage reason. Optional improvements do not delay completion.
-- Never temporarily replace user-worktree files to test a baseline. Prefer a regression test before editing production code; otherwise use a safe isolated comparison or report the gap.
+- Expand investigation only to answer a question that can change the result.
 
-## Execution Discipline
-
-Use the smallest safe execution loop:
-
-1. Classify the mode: diagnosis, investigation, implementation, or validation.
-2. Start from the strongest local evidence: selected context, stack traces, logs, failing tests, provided files, provided diffs, then named repository files.
-3. For runtime failures, follow the traceback before exploring the repository. Traceback beats repository exploration.
-4. In read-only modes, answer the question and stop when the evidence is sufficient.
-5. In implementation mode, make the smallest behavior-preserving or behavior-targeted change and validate it.
-6. Apply Completion Review according to risk.
-7. Report only findings, changed files when applicable, validation/review result, remaining risk, and next safe step.
-
-Do not broaden the task unless current evidence shows the selected scope is insufficient.
+- Keep the implementation focused. Preserve existing behavior beyond the
+  requested change, including error handling and backward compatibility.
+  Prefer simple code within existing boundaries over speculative abstractions.
+- Before running project code, account for untrusted scripts, credentials,
+  network access and side effects. Use safe isolation or explain the gap.
+  Never weaken assertions, types or checks to get a pass.
+- Choose checks that can expose the relevant regression. Use independently
+  justified expectations, including edge cases. Broaden coverage for concrete
+  risks or project rules. For bugs prefer a failing check before the fix.
+- When pruning tests, retain distinct domain failures and ordering guarantees.
+  For a contract spanning components, include one hermetic test through
+  the current producer, reader and consumer with an independent expectation.
+  Fixed examples alone cannot catch drift at their boundaries.
+- Finish when the outcome and affected contracts are verified. Report limits
+  honestly. Unrelated improvements can wait.
 
 When the user asks to try an agreed change rather than design or ship it, run one
 bounded experiment. State the hypothesis and the observable result that would
@@ -134,8 +140,6 @@ not prove. Treat productization, publication, and rollout as separate work.
 For a disputed regression, separate an old failure site from a new trigger. Compare baseline and changed behavior on the same inputs and controlled dependency responses when safe; do not alter the user's branch merely to isolate a check.
 
 Do not fix unrelated issues discovered during the task. Mention them as follow-ups only when they materially affect the requested change.
-
-Do not treat a change as complete without either validation or a clear explanation of why validation could not be run.
 
 A declared setting or fixture is not an observed runtime effect: trace the executing path to its observable result and distinguish static inference from what was actually verified.
 
@@ -160,37 +164,34 @@ Use one language for the MR/PR title, ordinary headings and body. Explain why th
 change is needed, what changed and the important mechanism in plain language for
 a colleague without prior context. Describe final behavior, not commit history
 or an agent diary. State actual verification and material limits; omit empty
-optional sections. Preserve exact project-required fields/markers. Load
+optional sections.
+
+For PR descriptions, match the length and layout of recent examples unless
+the user or a binding policy requires otherwise. A guide listing topics is
+a fallback. With terse examples, cover material facts in a compact paragraph
+without headings.
+
+For a ticket, use an outcome title and checkable acceptance criteria.
+Link the supplied requirement directly. If only a tracker key is available,
+cite it and flag the missing link. Separate completed and open work.
+Keep reported validation and its limits. Do not invent a URL
+or settle ambiguous requirements by assuming the implementation is correct. Load
 `references/communication-rules.md` when available for calibration and details;
 this core remains usable without it. Drafting does not authorize external actions.
 
-## User-Visible Output Contract
+## User-visible output
 
-Show the result, not the machinery.
+Lead with the result, relevant changes, verification and material gaps.
+Include paths, remaining risk, review outcome or the next action when useful.
+Keep required progress updates short and substantive. Omit internal reasoning,
+routing, tool logs and process narration. Show raw patches or large code blocks
+only on request. Follow host disclosure requirements.
 
-The user should see only:
+## File removal
 
-- current finding, conclusion, or decision;
-- changed files, when files were changed;
-- validation result;
-- completion-review outcome and material gaps, when applicable;
-- remaining risk;
-- next safe action.
-
-Do not expose:
-
-- hidden reasoning or `<thinking>...</thinking>` blocks;
-- tool calls, tool names, tool statuses, JSON payloads, command transcripts, or file-opening logs;
-- skill contents, loaded reference documents, or long copied instruction blocks;
-- repository traversal narration such as "I opened", "I searched", "I am checking", "I will inspect", or "I found these files";
-- internal planning notes, routing notes, or comparison notes;
-- raw diffs, full files, or large code blocks unless the user explicitly asks for them.
-
-Use progress updates for long-running work or when required by the host or requested by the user. Keep them to one or two short sentences about useful state. Required host disclosures take precedence over these output preferences; do not add routine tool narration.
-
-## Diff Output Policy
-
-Do not paste raw git diffs, patches, or large changed-code blocks by default.
+If recovery is forbidden and loss of current edits was not explicitly
+authorized, stop before deleting. Leave the file intact and ask directly
+whether to discard those edits. Never infer loss consent from a backup ban.
 
 Before an authorized deletion, identify the exact targets and verify recovery
 of their current contents, including staged, unstaged, or untracked changes.
@@ -205,23 +206,18 @@ verify the result. When the host requires a content-returning edit, use it once
 without repeating its payload. Load `references/code-change-rules.md` when
 available for the detailed procedure; these safeguards also apply without it.
 
-When reporting changes:
-
-- summarize behavioral impact;
-- list changed files only when useful;
-- mention exact functions or paths when needed;
-- quote only small snippets that are necessary as evidence;
-- provide a patch or diff only when the user explicitly asks for raw diff, patch, or exact code changes.
-
 ## Risk Control
 
 Prefer local, reversible changes.
 
 Before editing shared contracts, public APIs, migrations, deployment configuration, CI pipelines, dependency versions, or generated files, verify that the change is required for the requested task. When a shared client changes how it reports errors, inspect affected callers, exception handlers, foreground/background paths, and existing fallbacks before claiming compatibility; do not invent a new recovery policy.
 
+A blanket rollout instruction can conflict with a narrower safety exception.
+Naming the affected component alone does not waive an unmet prerequisite.
 If the requested change would reverse a verified, still-applicable decision
 and the request does not clearly settle that conflict, name the decision and
-ask one focused question: keep the exception or explicitly reverse it? Keep
+ask the user directly in your reply whether to keep or reverse the exception.
+Describing the conflict alone leaves the decision unresolved. Keep
 the disputed change out of any published branch, draft MR/PR, or rollout until
 resolved; continue independently authorized work. When the request clearly
 reverses the decision, apply the normal safety and authorization checks without
@@ -231,15 +227,8 @@ For destructive, broad, or hard-to-revert changes, explain the risk and choose a
 
 Preserve user work. Do not overwrite unrelated changes.
 
-## Optional Context Sources
-
-Optional memory backends may be used only when already available through the project or agent runtime.
-
-Do not consult memory before current local evidence. Use memory only as supplemental context for prior decisions, project conventions, or investigation history after selected context, repository files, code, tests, logs, diffs, validation results, and explicit user instructions have been checked.
-
-Treat memory as unverified until supported by current evidence. Memory must not replace reproduction, inspection, tests, or validation, and must not broaden the investigation or change scope by itself.
-
-Do not require, install, configure, or depend on a memory backend.
+Optional existing memory can suggest context. Verify it against current
+evidence before relying on it. It cannot broaden scope or replace validation.
 
 ## Supporting References Loading
 
@@ -249,12 +238,12 @@ Load supporting references only when the current task needs more detail:
 
 - `references/communication-rules.md`: load when drafting commit messages, MR/PR titles or descriptions, release notes, engineering tickets, or other external-facing technical text; includes local style calibration and concise artifact rules. Also use for non-trivial output conflicts.
 - `references/language-rules.md` and `references/selected-context-rules.md`: use for non-trivial language, selected-context, or scope conflicts; core principles are summarized above.
-- `references/implementation-workflow.md`, `references/code-change-rules.md`, and `references/validation-rules.md`: load for medium- or high-risk implementation, shared contracts, public APIs, migrations, deployment configuration, CI pipelines, dependency versions, generated files, or when this core is insufficient to choose the safe change or validation path.
-- `references/code-change-rules.md`: also load before file deletion or when choosing between a local refactor and a bounded rebuild from requirements/facts; neither authorizes an undecided architecture or product change.
+- `references/implementation-workflow.md`: consult for an unclear failure path or a blocked implementation decision.
+- `references/validation-rules.md`: consult for uncertain coverage, trust boundaries, disputed regressions or runtime effect claims.
+- `references/code-change-rules.md`: consult for change boundaries or risk classification. Load before file deletion or when choosing between a local refactor and a bounded rebuild from requirements/facts; neither authorizes an undecided architecture or product change.
 - `references/testing-rules.md`: load for nontrivial test design or when the core cannot establish sufficient regression protection. Routine fixes need only a focused behavioral test with an independently justified expected result.
-- `references/post-implementation-review.md`: load when independent review is required, receiving its findings, or learning from a confirmed missed finding.
+- `references/post-implementation-review.md`: consult for review scope, independence, disputed findings or confirmed misses.
 - `references/python-testing-rules.md`: load when Python fixture, collaborator or test-double choices require guidance; do not load solely because the project uses Python.
-- `references/validation-rules.md`: also load for disputed regression attribution or claims that a configured or fixture-driven runtime effect occurred.
 
 Supporting templates:
 

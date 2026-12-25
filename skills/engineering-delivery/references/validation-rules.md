@@ -18,19 +18,16 @@ Use existing repository tooling. Check scripts, package manager commands, Makefi
 
 Do not invent validation commands when the project provides a clear path.
 
-Choose validation by risk:
+Choose checks by the behavior at risk. A focused test may establish a local
+fix. Shared semantics need evidence from affected consumers and error paths.
+For high-impact changes establish a safe baseline where possible and cover
+integration, recovery and compatibility risks with appropriate tests or the
+closest practical CI equivalent. Honor required checks. A linter alone cannot
+establish runtime behavior.
 
-- **Low risk:** targeted test, formatter, linter, or static check that covers the edited area.
-- **Medium risk:** targeted tests plus type, lint, integration, or contract checks used by the repository.
-- **High risk:** reproduce the original failure or baseline, run targeted checks, and run the closest practical CI-equivalent command. If this is not possible, state the residual risk clearly.
-
-## Validation Loop
-
-1. Establish the expected observable result before running validation.
-2. Run the narrowest meaningful command or smoke check.
-3. Classify the result as pass, change-related failure, pre-existing failure, or inconclusive.
-4. For change-related failures, fix the cause and rerun the same proof when practical.
-5. Stop after repeated failures that no longer produce new evidence.
+Reuse trustworthy results for unchanged code, dependencies, inputs and
+environment within their actual coverage. After a fix, recheck affected paths.
+Repeat unchanged checks only for a concrete uncertainty or explicit requirement.
 
 ## Regression Attribution
 

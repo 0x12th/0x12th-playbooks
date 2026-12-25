@@ -1,25 +1,25 @@
 # Feature Review Workflow
 
-The feature completion review workflow is available in `v0.19.0` and later.
-Install the complete bundle from the same revision. No additional agent framework,
-model provider or reviewer plugin is required.
+Delivery and Code Review work independently. Keep them on the same revision
+when using them together. No additional framework or provider is needed.
 
 ## Adoption
 
-Delivery implements, validates and self-checks the feature. When the risk-based
-completion-review policy requires independent judgment, it supplies the complete
-captured result to a fresh reviewer using `engineering-code-review`. The reviewer
-gets original requirements, accepted constraints and source evidence. An extra
-simplicity/integration reviewer is useful for a named structural tradeoff, such
-as a new state owner or compatibility path. Architecture Design Challenge can
-answer that bounded decision. Reviews converge into one report.
+Verify the result against the request, affected contracts and likely failures.
+When user or project rules require independent review, obtain it or disclose
+the unmet requirement. Otherwise consider whether fresh judgment can resolve
+a material risk more effectively than direct evidence. High stakes warrant
+stronger verification even when no delegation is useful.
 
-Findings are checked before fixes. The normal budget is one full pass and one
-targeted re-review. Remaining blockers and unavailable evidence stay visible.
-Without fresh-context capability, use a separate self-review and preserve the
-brief for an independent session; do not describe it as independent approval.
-The runtime contract is in Delivery's completion-review section and reference;
-the review brief is bundled with Code Review.
+An independent reviewer gets a fixed snapshot of the agreed scope, requirements,
+accepted constraints and validation, without the authoring discussion. A
+focused question about a new state owner can merit its own assessment. Its
+verdict covers only that question. Never count self-review as independent.
+
+Verify findings before fixing them. Check the impact of corrections and carry
+forward valid coverage. Reopen review for an explicit requirement, a material
+unresolved question or lost coverage that warrants it. See Delivery's
+verification guidance and optional post-implementation review reference.
 
 For learning from human feedback, start with a confirmed missed finding and its
 original evidence. Propose a deterministic check for a mechanical mistake, a

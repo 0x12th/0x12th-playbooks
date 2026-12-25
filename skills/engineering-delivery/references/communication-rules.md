@@ -21,6 +21,9 @@ no convention is established. Do not silently override mandatory policy, checks
 or required tracker fields; surface a conflict with the requested style. Chat
 continues in the user's language even when the artifact is in another language.
 
+Separate language from layout. For layout, keep explicit instructions and
+required fields. Prefer consistent recent examples over a suggested template.
+
 When conventions are unclear, use a small available sample: recent meaningful
 human commit subjects from the target branch for commits, or up to 2–3 accepted
 MR/PR descriptions for descriptions. Ignore automated/merge boilerplate. Use
@@ -81,8 +84,9 @@ when no repository is available. Commit subjects are clues, not a body to paste:
 omit superseded approaches and intermediate repair history. Include actual
 verification and material limits; never invent successful checks or motivation.
 
-For a small change, a few paragraphs are enough. Add sections only when they help
-navigation or the project template requires them. Mention migrations, breaking
+Follow recent descriptions for structure. When they use short prose, keep
+the body unsectioned unless explicit instructions or mandatory fields require
+headings. A suggested template only fills gaps in available examples. Mention migrations, breaking
 changes or residual risks when material, without empty risk/follow-up sections.
 Do not list every changed file, repeat what/why/how under multiple headings, or
 append generic conclusions. An MR/PR title names the outcome; use a conventional
