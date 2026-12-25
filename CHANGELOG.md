@@ -2,7 +2,7 @@
 
 All notable changes to this repository are documented in this file.
 
-## Unreleased
+## 0.22.0 - 2026-12-25
 
 ### Changed
 
@@ -11,6 +11,14 @@ All notable changes to this repository are documented in this file.
 - Keep reviews scoped to the requested change. Trace observable effects across retries and distinguish a confirmed blocker from incomplete coverage.
 - Check technical feasibility and mixed-version recovery. Base investment decisions on measured user outcomes and identify missing observations.
 - Select release scenarios by affected risk on Codex and Zed. Keep the full scenario library for broader audits. A confirmed critical failure blocks release on its first occurrence.
+
+### Fixed
+
+- When a review includes an authorized fix, match the workspace target, apply the confirmed correction and verify it. Report any unapplied fix explicitly. Review alone remains read-only. (#26)
+
+### Validation
+
+- Targeted Codex and Zed scenarios covered all four skills. The review-and-fix follow-up checked real file changes and a workspace where the correction was already present. The full historical scenario catalog was not run.
 
 ## 0.21.1 - 2026-12-13
 
