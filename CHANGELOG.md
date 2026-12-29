@@ -2,6 +2,12 @@
 
 All notable changes to this repository are documented in this file.
 
+## Unreleased
+
+### Removed
+
+- Retire the repository shell installer and its dedicated tests. Use Agent Skills CLI for installation and updates; older tags retain their original installer. The installation guide covers migration, pinned versions, and manual copies for unsupported destinations. The legacy multi-home rollback guarantee does not apply to the CLI.
+
 ## 0.22.1 - 2026-12-25
 
 ### Fixed

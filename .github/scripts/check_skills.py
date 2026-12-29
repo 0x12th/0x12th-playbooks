@@ -250,7 +250,8 @@ def main() -> int:
         if name not in readme_text:
             errors.append(f"README.md: missing {name}")
 
-    raw_url_matches = cast(list[str], RAW_URL_RE.findall(readme_text + "\n" + json.dumps(manifest)))
+    install_text = "\n".join(path.read_text(encoding="utf-8") for path in FILES_WITH_INSTALL_EXAMPLES)
+    raw_url_matches = cast(list[str], RAW_URL_RE.findall(install_text))
     raw_urls = sorted(set(raw_url_matches))
     if not raw_urls:
         errors.append("No raw.githubusercontent.com skill URLs found")

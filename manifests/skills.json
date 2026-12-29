@@ -20,55 +20,38 @@
   },
   "installation": {
     "all_skills": [
-      "git clone https://github.com/0x12th/0x12th-playbooks.git",
-      "./0x12th-playbooks/install.sh ~/.agents/skills"
+      "npx skills add 0x12th/0x12th-playbooks -g -a codex zed hermes-agent --skill '*'"
     ],
     "all_skills_pinned": [
-      "git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git",
-      "./0x12th-playbooks/install.sh ~/.agents/skills"
+      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g -a codex zed hermes-agent --skill '*'"
     ],
     "architecture_skill_pinned": [
-      "git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git",
-      "mkdir -p ~/.agents/skills",
-      "rsync -a --delete 0x12th-playbooks/skills/engineering-architecture/ ~/.agents/skills/engineering-architecture/"
+      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill engineering-architecture"
     ],
     "engineering_review_pair_pinned": [
-      "git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git",
-      "mkdir -p ~/.agents/skills",
-      "rsync -a --delete 0x12th-playbooks/skills/engineering-code-review/ ~/.agents/skills/engineering-code-review/",
-      "rsync -a --delete 0x12th-playbooks/skills/engineering-delivery/ ~/.agents/skills/engineering-delivery/"
+      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill engineering-code-review engineering-delivery"
     ],
-
     "product_evolution_skill_pinned": [
-      "git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git",
-      "mkdir -p ~/.agents/skills",
-      "rsync -a --delete 0x12th-playbooks/skills/product-evolution/ ~/.agents/skills/product-evolution/"
+      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill product-evolution"
     ],
     "notes": [
-      "The current master installer targets existing ~/.agents, ~/.claude, ~/.codex, and active Hermes homes (nonempty HERMES_HOME, otherwise ~/.hermes), installing into skills/ and skipping missing homes and other Hermes profiles.",
-      "If no agent homes exist, install.sh falls back to ~/.agents/skills for first-time setup.",
-      "Pass a target directory as the first argument to install only into that directory.",
-      "Replace ~/.agents/skills with the skills directory used by your agent setup.",
-      "v0.14.0 introduces standalone engineering-code-review and review-free engineering-delivery; keep the pair on the same revision.",
-      "The current pinned release is v0.22.1 and includes all four managed skills, installer safeguards, and Hermes defaults.",
-      "Historical v0.14.0 installer commands do not include current master safeguards or Hermes defaults; use the master installer with v0.14.0 as its second argument for those safeguards with a pinned bundle.",
-      "Current master preflights all targets, stages full bundles, and rolls back all selected homes on publication failure; failed rollback retains recovery backups. Concurrent writers and crash-safe atomic switching are not supported.",
-      "Hermes profile-local skills override same-named external skills; prefer one authoritative source and migrate duplicates manually. The installer does not remove duplicates from other locations.",
-      "Installed skill folders are authoritative; updates remove stale files inside them and preserve neighboring skills.",
-      "An unrelated neighboring code-review skill may overlap automatic selection; the installer warns but never deletes or rewrites it.",
-      "Clone-based installation is recommended because skills include supporting references, templates, and examples.",
-      "Raw SKILL.md URL imports may omit supporting files depending on the host agent.",
-      "install.sh installs all skill folders and can run from a local clone or via curl.",
-      "install.sh accepts target directory as the first argument and git ref as the second argument."
+      "Use Agent Skills CLI (Node.js 22.20 or later). See docs/installation.md for installation, migration, supported agent paths and manual copies.",
+      "Install the complete skill folders; references, templates and examples are not included in raw SKILL.md imports.",
+      "Update only this source with npx skills update -g --source 0x12th/0x12th-playbooks; verify all intended skill revisions and supporting files before use.",
+      "Keep engineering-code-review and engineering-delivery on the same revision. Architecture and Product Evolution are independently installable.",
+      "Skills CLI v1.13.1 supports HERMES_HOME and HERMES_DATA_DIR_SUFFIX. Verify discovery in the intended profile and beware shared symlink copies.",
+      "The shell installer is retired on master. Prior tagged releases retain their matching installer; arbitrary destinations can be managed manually using docs/installation.md.",
+      "CLI and manual installations do not inherit the legacy installer multi-home rollback guarantee. Back up existing copies and preserve unrelated skills during migration.",
+      "An unrelated neighboring code-review skill may overlap automatic selection; verify its origin before changing it."
     ],
     "quick_install": [
-      "curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/install.sh | sh"
+      "npx skills add 0x12th/0x12th-playbooks -g"
     ],
     "quick_install_pinned": [
-      "curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/install.sh | sh -s -- ~/.agents/skills v0.22.1"
+      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g"
     ],
     "custom_target_example": [
-      "curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/install.sh | sh -s -- ~/.claude/skills"
+      "HERMES_HOME=/absolute/path/to/profile npx skills@1.13.1 add 0x12th/0x12th-playbooks -g -a hermes-agent --skill '*'"
     ]
   },
   "skills": [
