@@ -60,7 +60,7 @@ Each skill has:
 - `templates/`: reusable output templates.
 - `examples/`: representative prompts and outputs.
 
-Keep `SKILL.md` small. Move detailed rules into references and link them directly from `SKILL.md`.
+Keep `SKILL.md` as small as its standalone safety and routing contract permits. Move optional details into directly linked references; the complete skill folder is the supported installation unit.
 
 ## Manifest
 
