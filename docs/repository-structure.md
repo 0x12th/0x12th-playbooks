@@ -40,6 +40,11 @@ The repository is organized as a multi-skill library.
     ├── agent-bootstrap.md
     ├── installation.md
     ├── skill-selection.md
+    ├── optional-context-sources.md
+    ├── review-workflow.md
+    ├── behavior-evaluation.md
+    ├── review-contract-regressions.md
+    ├── delivery-writing-evaluation.md
     ├── repository-structure.md
     └── authoring-guidelines.md
 ```
