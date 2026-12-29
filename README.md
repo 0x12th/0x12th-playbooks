@@ -30,116 +30,26 @@ Diagnostic questions and assessment-only delivery requests stay read-only. Expli
 
 ## Installation
 
-Install the full skill folders when possible, not only `SKILL.md`. The supporting `references/`, `templates/`, and `examples/` are intentionally loaded on demand and improve behavior after the skill is selected.
-
-### Recommended: Agent Skills CLI
-
-Requires Node.js 22.20 or later. Install the complete bundle globally:
+Use [Agent Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+):
 
 ```bash
 npx skills add 0x12th/0x12th-playbooks -g
 ```
 
-Select all four skills and your agents; choose symlinks when prompted. To inspect or update:
+Select all four skills and your agents; choose symlinks for a shared copy.
+Install the complete folders, including references, templates and examples.
+To check and update only this repository's skills:
 
 ```bash
 npx skills list -g
-npx skills check
-npx skills update
+npx skills check -g --source 0x12th/0x12th-playbooks
+npx skills update -g --source 0x12th/0x12th-playbooks
 ```
 
-This updates all managed skills, including those from other repositories.
-For a bundle-only update, see the detailed installation guide.
-Update all four together and restart agent sessions. The CLI manages its own
-installation records; do not alternate it with the shell installer for the same
-destinations. See [migration and agent paths](docs/installation.md#agent-skills-cli)
-and the [upstream CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
-
-### Legacy shell installer
-
-The current `master` installer targets existing `~/.agents`, `~/.claude`, `~/.codex`, and active Hermes homes, installing into each home's `skills/`. Hermes uses nonempty `$HERMES_HOME`, otherwise `~/.hermes`; other profiles are not scanned. Missing homes stay absent. If none exist, only `~/.agents/skills` is created for first-time setup.
-
-The installer treats this repository's four skill folders as managed copies. Updates remove stale files inside those folders while preserving every neighboring skill. Keep custom variants in a fork or a separate project-local skill.
-
-Current `master` checks all destinations before modifying them, rejects unsafe/symlink/self-install targets, stages the complete bundle, and rolls back all selected homes on publication failure. Failed rollback retains backups and reports their paths. Stop readers and other writers during updates: this is not a crash-safe or concurrent atomic switch. See [update safety](docs/installation.md#update-safety-current-master) for the exact boundary and recovery limitations.
-
-Hermes profile-local skills override same-named external skills; trusted project skills have higher priority still. Prefer one authoritative bundle source and migrate duplicates manually—the installer never removes duplicates from other locations. See [Hermes installation](docs/installation.md#hermes-agent).
-
-The standalone `engineering-code-review` skill is included in `v0.14.0`. Install the complete bundle so it and `engineering-delivery` come from the same revision. If an unrelated neighboring `code-review` skill is installed, the installer warns but never edits it.
-
-The manual commands below use `~/.agents/skills` as a common example. Replace it with the skills directory used by your agent setup.
-
-### Quick Install (legacy)
-
-The pinned `v0.22.1` commands below include these safeguards and Hermes defaults. The historical `v0.14.0` installer does not.
-
-Latest:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/install.sh | sh
-```
-
-Pinned version:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/install.sh | sh -s -- ~/.agents/skills v0.22.1
-```
-
-Custom target directory:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/install.sh | sh -s -- ~/.claude/skills
-```
-
-### Install All Skills From A Clone
-
-Latest:
-
-```bash
-git clone https://github.com/0x12th/0x12th-playbooks.git
-./0x12th-playbooks/install.sh ~/.agents/skills
-```
-
-Pinned version:
-
-```bash
-git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
-./0x12th-playbooks/install.sh ~/.agents/skills
-```
-
-### Install Selected Skills
-
-Each skill can handle its own decision. When combining `engineering-code-review` and `engineering-delivery`, keep them on the same revision. The historical manual commands below are not transactional; inspect targets for symlinks, back up both folders, stop readers, and restore both if either command fails. Prefer the current full-bundle installer for automatic rollback.
-
-```bash
-git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
-mkdir -p ~/.agents/skills
-rsync -a --delete 0x12th-playbooks/skills/engineering-code-review/ ~/.agents/skills/engineering-code-review/
-rsync -a --delete 0x12th-playbooks/skills/engineering-delivery/ ~/.agents/skills/engineering-delivery/
-```
-
-`engineering-architecture` and `product-evolution` remain independently installable from either latest or `v0.22.1`.
-
-### Agent Paths
-
-Common destinations:
-
-- Zed: `~/.agents/skills`
-- Claude Code: `~/.claude/skills`
-- Codex: `~/.codex/skills`
-- Hermes Agent: `${HERMES_HOME:-$HOME/.hermes}/skills`
-- Project-local skills: `.agents/skills`
-
-Raw `SKILL.md` URLs are useful for agents that support URL imports, but they do not include supporting `references/`, `templates/`, or `examples/`:
-
-```text
-https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-architecture/SKILL.md
-https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-code-review/SKILL.md
-https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-delivery/SKILL.md
-https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/product-evolution/SKILL.md
-```
-
-See `docs/installation.md` for more installation details.
+Keep `engineering-code-review` and `engineering-delivery` on the same revision,
+verify all four skills after updating, and restart agent sessions.
+See [Installation](docs/installation.md) for pinned versions, selected skills,
+agent paths, manual installation and migration from the retired shell installer.
 
 ## Automatic Selection
 
@@ -306,18 +216,7 @@ See:
 
 ## Repository Structure
 
-```text
-0x12th-playbooks/
-├── skills/
-│   ├── engineering-architecture/
-│   ├── engineering-code-review/
-│   ├── engineering-delivery/
-│   └── product-evolution/
-├── docs/
-├── .github/
-├── manifests/
-└── CHANGELOG.md
-```
+See [Repository Structure](docs/repository-structure.md) for the maintained layout, resource roles and validation entry points.
 
 ## Development And Contribution
 
@@ -327,7 +226,6 @@ Run consistency checks before release:
 
 ```bash
 python3 .github/scripts/check_skills.py
-sh .github/scripts/check_install.sh
 ```
 
 Run `git diff --check` and follow [Behavior Evaluation](docs/behavior-evaluation.md)

@@ -7,9 +7,9 @@ The repository is organized as a multi-skill library.
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── .gitignore
 ├── .github/
 │   ├── scripts/
-│   │   ├── check_install.sh
 │   │   └── check_skills.py
 │   └── workflows/
 │       └── check-skills.yml
@@ -40,6 +40,11 @@ The repository is organized as a multi-skill library.
     ├── agent-bootstrap.md
     ├── installation.md
     ├── skill-selection.md
+    ├── optional-context-sources.md
+    ├── review-workflow.md
+    ├── behavior-evaluation.md
+    ├── review-contract-regressions.md
+    ├── delivery-writing-evaluation.md
     ├── repository-structure.md
     └── authoring-guidelines.md
 ```
@@ -53,7 +58,7 @@ Each skill has:
 - `templates/`: reusable output templates.
 - `examples/`: representative prompts and outputs.
 
-Keep `SKILL.md` small. Move detailed rules into references and link them directly from `SKILL.md`.
+Keep `SKILL.md` as small as its standalone safety and routing contract permits. Move optional details into directly linked references; the complete skill folder is the supported installation unit.
 
 ## Manifest
 
@@ -64,5 +69,4 @@ Platform-specific manifests are intentionally not included because Zed, Claude C
 ## Validation
 
 - `.github/scripts/check_skills.py`: validates frontmatter, directory/name/manifest consistency, skill modes, bundled resources, installation snippets, delivery ownership separation, README references, and raw skill URL targets.
-- `.github/scripts/check_install.sh`: validates authoritative installation of every discovered skill folder, stale-file cleanup, preservation of neighboring skills, overlap warnings, default/fallback targets, and the tar fallback.
-- `.github/workflows/check-skills.yml`: runs both checks in GitHub Actions.
+- `.github/workflows/check-skills.yml`: runs the consistency check in GitHub Actions.

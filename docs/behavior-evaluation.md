@@ -985,7 +985,6 @@ Behavior evaluation complements, but does not replace, repository validation:
 
 ```bash
 python3 .github/scripts/check_skills.py
-sh .github/scripts/check_install.sh
 git diff --check
 ```
 
