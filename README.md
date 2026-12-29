@@ -306,18 +306,7 @@ See:
 
 ## Repository Structure
 
-```text
-0x12th-playbooks/
-├── skills/
-│   ├── engineering-architecture/
-│   ├── engineering-code-review/
-│   ├── engineering-delivery/
-│   └── product-evolution/
-├── docs/
-├── .github/
-├── manifests/
-└── CHANGELOG.md
-```
+See [Repository Structure](docs/repository-structure.md) for the maintained layout, resource roles and validation entry points.
 
 ## Development And Contribution
 
