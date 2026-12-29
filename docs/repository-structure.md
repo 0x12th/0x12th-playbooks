@@ -7,6 +7,8 @@ The repository is organized as a multi-skill library.
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
+├── .gitignore
+├── install.sh
 ├── .github/
 │   ├── scripts/
 │   │   ├── check_install.sh
