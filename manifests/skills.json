@@ -3,7 +3,7 @@
     "name": "0x12th-playbooks",
     "url": "https://github.com/0x12th/0x12th-playbooks",
     "description": "Practical playbooks and agent skills for product decisions, architecture, code review, delivery, migration planning, technical decision-making, and software evolution.",
-    "version": "0.22.1"
+    "version": "0.23.0"
   },
   "auto_selection": {
     "primary_signals": [
@@ -16,23 +16,23 @@
       "This manifest does not define an official cross-agent standard.",
       "Skill auto-selection should not depend on this manifest being loaded."
     ],
-    "recommended_installation": "Install the complete v0.22.1 bundle for feature completion review. Keep engineering-code-review and engineering-delivery on the same revision."
+    "recommended_installation": "Install the complete v0.23.0 bundle for feature completion review. Keep engineering-code-review and engineering-delivery on the same revision."
   },
   "installation": {
     "all_skills": [
       "npx skills add 0x12th/0x12th-playbooks -g -a codex zed hermes-agent --skill '*'"
     ],
     "all_skills_pinned": [
-      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g -a codex zed hermes-agent --skill '*'"
+      "npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g -a codex zed hermes-agent --skill '*'"
     ],
     "architecture_skill_pinned": [
-      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill engineering-architecture"
+      "npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g --skill engineering-architecture"
     ],
     "engineering_review_pair_pinned": [
-      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill engineering-code-review engineering-delivery"
+      "npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g --skill engineering-code-review engineering-delivery"
     ],
     "product_evolution_skill_pinned": [
-      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill product-evolution"
+      "npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g --skill product-evolution"
     ],
     "notes": [
       "Use Agent Skills CLI (Node.js 22.20 or later). See docs/installation.md for installation, migration, supported agent paths and manual copies.",
@@ -48,7 +48,7 @@
       "npx skills add 0x12th/0x12th-playbooks -g"
     ],
     "quick_install_pinned": [
-      "npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g"
+      "npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g"
     ],
     "custom_target_example": [
       "HERMES_HOME=/absolute/path/to/profile npx skills@1.13.1 add 0x12th/0x12th-playbooks -g -a hermes-agent --skill '*'"
@@ -59,7 +59,7 @@
       "name": "product-evolution",
       "path": "skills/product-evolution/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/product-evolution/SKILL.md",
-      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/skills/product-evolution/SKILL.md",
+      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.23.0/skills/product-evolution/SKILL.md",
       "purpose": "Answer what the highest-value product investment is.",
       "use_cases": [
         "product investment decisions",
@@ -109,7 +109,7 @@
       "name": "engineering-architecture",
       "path": "skills/engineering-architecture/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-architecture/SKILL.md",
-      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/skills/engineering-architecture/SKILL.md",
+      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.23.0/skills/engineering-architecture/SKILL.md",
       "purpose": "Answer how the system should evolve safely.",
       "use_cases": [
         "architecture review",
@@ -175,7 +175,7 @@
       "name": "engineering-code-review",
       "path": "skills/engineering-code-review/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-code-review/SKILL.md",
-      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/skills/engineering-code-review/SKILL.md",
+      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.23.0/skills/engineering-code-review/SKILL.md",
       "purpose": "Answer whether a concrete code change is safe to merge.",
       "use_cases": [
         "selected code and file review",
@@ -225,7 +225,7 @@
       "name": "engineering-delivery",
       "path": "skills/engineering-delivery/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/master/skills/engineering-delivery/SKILL.md",
-      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.22.1/skills/engineering-delivery/SKILL.md",
+      "pinned_raw_url_example": "https://raw.githubusercontent.com/0x12th/0x12th-playbooks/v0.23.0/skills/engineering-delivery/SKILL.md",
       "purpose": "Answer the safest next delivery action, defaulting to read-only diagnosis unless changes are explicitly requested.",
       "use_cases": [
         "diagnosis",

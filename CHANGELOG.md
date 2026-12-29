@@ -2,11 +2,15 @@
 
 All notable changes to this repository are documented in this file.
 
-## Unreleased
+## 0.23.0 - 2026-12-29
 
 ### Removed
 
 - Retire the repository shell installer and its dedicated tests. Use Agent Skills CLI for installation and updates; older tags retain their original installer. The installation guide covers migration, pinned versions, and manual copies for unsupported destinations. The legacy multi-home rollback guarantee does not apply to the CLI.
+
+### Validation
+
+- Repository consistency checks and an isolated Skills CLI v1.13.1 install passed. All four complete skill folders matched the source, including custom Hermes profile links. The skill tree is unchanged from v0.22.1; fresh Codex and Zed agent-session discovery was not exercised.
 
 ## 0.22.1 - 2026-12-25
 

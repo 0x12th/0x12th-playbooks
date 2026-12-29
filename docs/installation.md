@@ -40,13 +40,13 @@ Resolve partial updates before using a mixed bundle.
 To install the latest published release at its exact tag:
 
 ```bash
-npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill '*'
+npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g --skill '*'
 ```
 
 To install only the review/delivery pair from that release:
 
 ```bash
-npx skills add 0x12th/0x12th-playbooks@v0.22.1 -g --skill engineering-code-review engineering-delivery
+npx skills add 0x12th/0x12th-playbooks@v0.23.0 -g --skill engineering-code-review engineering-delivery
 ```
 
 Re-add a pinned bundle at the desired ref when changing versions. Keep
@@ -129,7 +129,7 @@ separately controlled copy. Clone the desired revision (omit `--branch` for
 the default branch):
 
 ```bash
-git clone --branch v0.22.1 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
+git clone --branch v0.23.0 --depth 1 https://github.com/0x12th/0x12th-playbooks.git
 ```
 
 Stop readers and other writers. Choose a dedicated skills root, not an individual
